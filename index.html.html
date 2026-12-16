@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدمج حق.. والاختلاف لا يمنع المشاركة — ابتدائية أسماء بنت الحارث</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* الخطوط والاتجاه العام من اليمين إلى اليسار */
+    :root {
+      --bg-page: #F8FAFC;
+      --surface: #FFFFFF;
+      --ink-main: #1E293B;
+      --ink-muted: #475569;
+      --pastel-pink: #FCE7F3;
+      --pastel-pink-ink: #9D174D;
+      --pastel-purple: #F3E8FF;
+      --pastel-purple-ink: #5B21B6;
+      --pastel-green: #DCFCE7;
+      --pastel-green-ink: #166534;
+      --pastel-blue: #E0F2FE;
+      --pastel-blue-ink: #075985;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      text-align: right;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Kufi Arabic", sans-serif;
+      font-size: 18px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .ar-num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-soft {
+      background: var(--surface);
+      border-radius: 1.25rem;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 6px 20px -6px rgba(30, 41, 59, 0.08);
+    }
+
+    .btn-primary {
+      background-color: #5B21B6;
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 0.9rem;
+      padding: 0.7rem 1.35rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #4C1D95;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: #E0F2FE;
+      color: #075985;
+      font-weight: 700;
+      border-radius: 0.9rem;
+      padding: 0.65rem 1.2rem;
+      border: 1px solid #BAE6FD;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #BAE6FD;
+    }
+
+    .btn-secondary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-green {
+      background-color: #DCFCE7;
+      color: #166534;
+      font-weight: 700;
+      border-radius: 0.9rem;
+      padding: 0.65rem 1.2rem;
+      border: 1px solid #BBF7D0;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+    }
+
+    .btn-green:hover:not(:disabled) {
+      background-color: #BBF7D0;
+    }
+
+    .btn-pink {
+      background-color: #FCE7F3;
+      color: #9D174D;
+      font-weight: 700;
+      border-radius: 0.9rem;
+      padding: 0.65rem 1.2rem;
+      border: 1px solid #FBCFE8;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+    }
+
+    .btn-pink:hover:not(:disabled) {
+      background-color: #FBCFE8;
+    }
+
+    /* تنسيق الشهادة العرضية (Landscape) */
+    .certificate-landscape {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 297 / 210;
+      min-height: 440px;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 6px solid #5B21B6;
+      background-color: #FFFFFF;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.75rem 2.25rem;
+      color: #1E293B;
+    }
+
+    .certificate-overlay {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(2px);
+      border: 2px solid rgba(91, 33, 182, 0.25);
+      border-radius: 1rem;
+      padding: 1.35rem 1.75rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* إعدادات الطباعة وحفظ PDF بصورة عرضية */
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #printCertificateZone {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .certificate-landscape {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: auto !important;
+        border: 4px solid #5B21B6 !important;
+        box-shadow: none !important;
+      }
+      .certificate-overlay {
+        background: rgba(255, 255, 255, 0.94) !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- شريط الإشعارات الفوري (بديل آمن وواضح عن alert/confirm) -->
+  <div id="toastBanner" class="no-print fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 sm:max-w-md z-50 hidden">
+    <div id="toastBox" class="rounded-2xl px-4 py-3 shadow-lg border font-bold text-base flex items-center justify-between gap-3 bg-[#E0F2FE] text-[#075985] border-[#BAE6FD]">
+      <span id="toastMessage"></span>
+      <button type="button" id="toastCloseBtn" class="px-2 py-1 rounded-lg bg-white/80 text-sm font-bold cursor-pointer">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي الثابت للورشة -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold text-[#5B21B6]">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#F3E8FF]">ابتدائية أسماء بنت الحارث</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#075985]">برنامج دمج التوحد</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 truncate mt-0.5">
+            الدمج حق.. والاختلاف لا يمنع المشاركة
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="slideCounterBadge" class="ar-num px-3 py-1.5 rounded-xl bg-[#DCFCE7] text-[#166534] font-extrabold text-sm sm:text-base">
+            شريحة ١ من ٢٨
+          </span>
+          <button type="button" id="toggleNotesBtn" class="btn-pink text-sm">
+            <span id="notesBtnText">إظهار ملاحظات المدربة</span>
+          </button>
+          <button type="button" id="quickMapBtn" class="btn-secondary text-sm">
+            خريطة الشرائح
+          </button>
+          <button type="button" id="fullscreenBtn" class="btn-secondary text-sm">
+            ملء الشاشة
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط التقدم ونسبة قراءة الشرائح -->
+      <div class="space-y-1">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600">
+          <span id="readProgressText" class="ar-num">نسبة قراءة الشرائح: ٣٪ (١ من ٢٨)</span>
+          <span id="requirementsSummaryText" class="ar-num text-[#5B21B6]">الشروط الإلزامية: غير مكتملة</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-[#5B21B6] transition-all duration-300" style="width: 3.5%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- نافذة خريطة التنقل السريع بين الشرائح -->
+  <div id="quickMapPanel" class="no-print hidden bg-[#F3E8FF]/60 border-b border-purple-200">
+    <div class="max-w-6xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-[#5B21B6]">التنقل السريع وحالة قراءة الشرائح (٢٨ شريحة)</h2>
+        <button type="button" id="closeQuickMapBtn" class="px-3 py-1 rounded-lg bg-white text-[#5B21B6] font-bold text-sm border border-purple-200 cursor-pointer">
+          إغلاق القائمة
+        </button>
+      </div>
+      <div id="quickMapGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 max-h-64 overflow-y-auto p-1"></div>
+    </div>
+  </div>
+
+  <!-- منطقة عرض الشريحة الحالية -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-5">
+    <section id="slideViewport" class="card-soft p-5 sm:p-8 min-h-[420px]"></section>
+
+    <!-- صندوق ملاحظات المدربة (قابل للإظهار والإخفاء) -->
+    <section id="trainerNotesBox" class="no-print hidden rounded-2xl bg-[#FCE7F3] border border-[#FBCFE8] p-5 text-[#9D174D]">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <h3 class="text-base sm:text-lg font-extrabold">ملاحظات المدربة وتوجيهات التيسير</h3>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/80">دليل الميسّر</span>
+      </div>
+      <p id="trainerNotesContent" class="text-base font-semibold leading-relaxed"></p>
+    </section>
+
+    <!-- شريط التنقل السفلي بين الشرائح -->
+    <nav class="no-print card-soft p-4 flex flex-wrap items-center justify-between gap-3" aria-label="التنقل بين الشرائح">
+      <button type="button" id="prevSlideBtn" class="btn-secondary text-base">
+        <span>→ الشريحة السابقة</span>
+      </button>
+
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button type="button" id="goRegBtn" class="btn-secondary text-sm">التسجيل</button>
+        <button type="button" id="goPreBtn" class="btn-green text-sm">القياس القبلي</button>
+        <button type="button" id="goPostBtn" class="btn-green text-sm">القياس البعدي</button>
+        <button type="button" id="goRegistryBtn" class="btn-secondary text-sm">سجل المشاركات</button>
+        <button type="button" id="goCertBtn" class="btn-primary text-sm">الشهادة الإلكترونية</button>
+      </div>
+
+      <button type="button" id="nextSlideBtn" class="btn-primary text-base">
+        <span>الشريحة التالية ←</span>
+      </button>
+    </nav>
+  </main>
+
+  <footer class="no-print bg-white border-t border-slate-200 py-4 px-4 text-center text-sm text-slate-600 font-semibold">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>ابتدائية أسماء بنت الحارث — برنامج دمج التوحد</span>
+      <span>القيادة المدرسية: أحلام سحاقي | المنفذات: زهراء شاجري، سلوى غابي</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // ١. الثوابت ومفاتيح التخزين المحلي (localStorage)
+      // =========================================================
+      const STATE_KEY = 'asma_autism_workshop_state_v3';
+      const TEMPLATE_KEY = 'asma_autism_cert_template_v3';
+      const REGISTRY_KEY = 'asma_autism_participants_registry_v3';
+
+      const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+      function toArabicDigits(input) {
+        if (input === null || input === undefined) return '';
+        return String(input).replace(/\d/g, (d) => ARABIC_DIGITS[Number(d)]);
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatArabicDate(dateObj = new Date()) {
+        try {
+          const formatted = dateObj.toLocaleDateString('ar-SA', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+          return toArabicDigits(formatted);
+        } catch (e) {
+          return toArabicDigits(dateObj.toISOString().slice(0, 10));
+        }
+      }
+
+      function formatArabicDateTime(dateObj = new Date()) {
+        try {
+          const d = dateObj.toLocaleDateString('ar-SA', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+          });
+          const t = dateObj.toLocaleTimeString('ar-SA', {
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+          return toArabicDigits(`${d} — ${t}`);
+        } catch (e) {
+          return formatArabicDate(dateObj);
+        }
+      }
+
+      // خلفية عرضية افتراضية ناعمة مرسومة بـ SVG (آمنة وذاتية الاحتواء)
+      const DEFAULT_CERT_BG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="990" viewBox="0 0 1400 990">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F3E8FF" />
+              <stop offset="50%" stop-color="#F8FAFC" />
+              <stop offset="100%" stop-color="#DCFCE7" />
+            </linearGradient>
+          </defs>
+          <rect width="1400" height="990" fill="url(#bgGrad)" />
+          <circle cx="120" cy="120" r="180" fill="#FCE7F3" opacity="0.65" />
+          <circle cx="1280" cy="870" r="210" fill="#E0F2FE" opacity="0.7" />
+          <rect x="28" y="28" width="1344" height="934" rx="28" fill="none" stroke="#5B21B6" stroke-width="4" stroke-dasharray="14 8" opacity="0.35" />
+        </svg>
+      `);
+
+      // =========================================================
+      // ٢. بيانات القياس القبلي والبعدي
+      // =========================================================
+      const PRE_QUIZ = [
+        {
+          id: 'pre1',
+          question: 'ما المقصود الحقيقي بالدمج التربوي في مدرسة التعليم العام؟',
+          options: [
+            { id: 'a', text: 'إبقاء الطالبة في فصل مستقل طوال اليوم الدراسي' },
+            { id: 'b', text: 'تعليم الطالبة ضمن مجتمع الصف العام مع توفير الدعم والتكييفات المناسبة' },
+            { id: 'c', text: 'اقتصار الحضور على الفعاليات الاحتفالية فقط' }
+          ],
+          correct: 'b',
+          explanation: 'الدمج الحقيقي يعني مشاركة الطالبة في بيئة الصف العام مع دعم وتكييفات تحقق تعلمها وانتماءها.'
+        },
+        {
+          id: 'pre2',
+          question: 'لماذا يُوصف اضطراب التوحد بأنه «طيف»؟',
+          options: [
+            { id: 'a', text: 'لأن جميع الطالبات لديهن نفس القدرات والاحتياجات تمامًا' },
+            { id: 'b', text: 'لأن الخصائص والقدرات والاحتياجات الحسية والتواصلية تتفاوت من طالبة لأخرى' },
+            { id: 'c', text: 'لأنه يظهر فقط عند الكبر' }
+          ],
+          correct: 'b',
+          explanation: 'كلمة طيف تعكس التنوع الواسع في القدرات والاحتياجات الحسية والتواصلية بين كل طالبة وأخرى.'
+        },
+        {
+          id: 'pre3',
+          question: 'أي سلوك يُعد أكثر ملاءمة عند انزعاج الطالبة من صوت مرتفع مفاجئ؟',
+          options: [
+            { id: 'a', text: 'توبيخها أمام زميلاتها لعدم الانتباه' },
+            { id: 'b', text: 'تقليل الضجيج المحيط وتوفير مساحة هادئة أو أداة تهدئة مناسبة' },
+            { id: 'c', text: 'إجبارها على الاستمرار دون أي مراعاة' }
+          ],
+          correct: 'b',
+          explanation: 'الاستجابة الحسية الهادئة والمنظمة تساعد الطالبة على استعادة اتزانها وتصون كرامتها.'
+        },
+        {
+          id: 'pre4',
+          question: 'ما الهدف من إجراء التكييفات الصفية للطالبة؟',
+          options: [
+            { id: 'a', text: 'تسهيل الوصول للتعلم والمشاركة دون إهدار قيمة الطالبة أو حقها في النمو' },
+            { id: 'b', text: 'تقديم نشاط عشوائي غير مرتبط بالدرس فقط' },
+            { id: 'c', text: 'إلغاء التواصل مع أسرة الطالبة ومعلمة التربية الخاصة' }
+          ],
+          correct: 'a',
+          explanation: 'التكييف يهيئ فرص وصول عادلة للتعلم والمشاركة مع تكامل الأدوار بين الأسرة والتربية الخاصة والتعليم العام.'
+        }
+      ];
+
+      const POST_QUIZ = [
+        {
+          id: 'post1',
+          question: 'كيف تحقق معلمة التعليم العام دمجا فعّالا داخل حصة دراسية مشتركة؟',
+          options: [
+            { id: 'a', text: 'بإشراك الطالبة في هدف الدرس وأنشطته مع تنويع طرق العرض والاستجابة والتعزيز' },
+            { id: 'b', text: 'بالاكتفاء بإعطائها ورقة تلوين منفصلة طوال الحصة' },
+            { id: 'c', text: 'بتأجيل أي تفاعل معها حتى نهاية الفصل الدراسي' }
+          ],
+          correct: 'a',
+          explanation: 'الدمج الفعّال يقوم على المشاركة في مضمون التعلم وتنويع أساليب العرض والاستجابة والدعم.'
+        },
+        {
+          id: 'post2',
+          question: 'أي أسلوب يُعد الأوضح عند إعطاء تعليمات صفية لطالبة على طيف التوحد؟',
+          options: [
+            { id: 'a', text: 'جمل قصيرة ومباشرة مدعومة بالجدول أو الإشارة البصرية ومنح وقت كافٍ للاستجابة' },
+            { id: 'b', text: 'توجيهات طويلة متداخلة مع عبارات مجازية غامضة' },
+            { id: 'c', text: 'رفع الصوت بشكل حاد لضمان السماع' }
+          ],
+          correct: 'a',
+          explanation: 'الوضوح البصري واللفظي المختصر ومنح زمن انتظار مناسب يدعمان الفهم والاستقلالية.'
+        },
+        {
+          id: 'post3',
+          question: 'ما المبدأ الأساسي في التعامل مع سلوك غير مرغوب تظهره الطالبة؟',
+          options: [
+            { id: 'a', text: 'اعتبار السلوك رسالة أو استجابة لاحتياج/مثير وفهم سياقه بدل الاكتفاء بالعقاب' },
+            { id: 'b', text: 'تعميم الحكم على شخصية الطالبة أمام الفصل' },
+            { id: 'c', text: 'إهمال سلامة الطالبة والخصوصية المدرسية' }
+          ],
+          correct: 'a',
+          explanation: 'فهم المثير والسياق يمكّن من معالجة السبب بمهنية وحماية كرامة الطالبة وخصوصيتها.'
+        },
+        {
+          id: 'post4',
+          question: 'ما أثر التعاون بين معلمة التعليم العام ومعلمة التربية الخاصة والأسرة والإدارة؟',
+          options: [
+            { id: 'a', text: 'يضمن اتساق الخطط وتهيئة البيئة المدرسية واستمرارية دعم الطالبة' },
+            { id: 'b', text: 'يزيد من تعقيد العمل دون فائدة عملية' },
+            { id: 'c', text: 'يقتصر دوره على إعداد التقارير الورقية فقط' }
+          ],
+          correct: 'a',
+          explanation: 'التكامل المؤسسي والأسري يصنع بيئة مدرسية دامجة ومستدامة للطالبة.'
+        }
+      ];
+
+      // =========================================================
+      // ٣. بناء الشرائح الـ ٢٨ المتكاملة
+      // =========================================================
+      const SLIDES = [
+        {
+          id: 1,
+          badgeColor: 'purple',
+          badgeText: 'شريحة ١ — الغلاف',
+          title: 'الدمج حق.. والاختلاف لا يمنع المشاركة',
+          subtitle: 'ورشة تدريبية وتوعوية تفاعلية لبرنامج دمج التوحد في ابتدائية أسماء بنت الحارث',
+          notes: 'نرحب بجميع منسوبات ابتدائية أسماء بنت الحارث. نبدأ هذه الورشة بروح إيجابية تؤكد أن الدمج حق أصيل وأن التنوع المدرسي مصدر ثراء للجميع.',
+          render: () => `
+            <div class="space-y-6">
+              <div class="rounded-2xl bg-[#F3E8FF] p-6 sm:p-8 border border-purple-200">
+                <div class="flex flex-wrap gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full bg-white text-[#5B21B6] font-bold text-sm">ابتدائية أسماء بنت الحارث</span>
+                  <span class="px-3 py-1 rounded-full bg-[#DCFCE7] text-[#166534] font-bold text-sm">برنامج دمج التوحد</span>
+                  <span class="px-3 py-1 rounded-full bg-[#E0F2FE] text-[#075985] font-bold text-sm">ورشة تفاعلية شاملة</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-snug">
+                  الدمج حق.. والاختلاف لا يمنع المشاركة
+                </h2>
+                <p class="text-base sm:text-xl text-slate-700 font-semibold mt-3">
+                  تعزيز الوعي الحقوقي والتربوي وتهيئة بيئة مدرسية دامجة وميسّرة لطالبات اضطراب طيف التوحد.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-[#FCE7F3] p-5 border border-pink-200">
+                  <div class="font-extrabold text-[#9D174D] text-lg mb-1">القيادة المدرسية</div>
+                  <div class="font-bold text-slate-800">أحلام سحاقي</div>
+                </div>
+                <div class="rounded-2xl bg-[#E0F2FE] p-5 border border-sky-200">
+                  <div class="font-extrabold text-[#075985] text-lg mb-1">المعلمات المنفذات</div>
+                  <div class="font-bold text-slate-800">زهراء شاجري، سلوى غابي</div>
+                </div>
+                <div class="rounded-2xl bg-[#DCFCE7] p-5 border border-emerald-200">
+                  <div class="font-extrabold text-[#166534] text-lg mb-1">الفئة المستهدفة</div>
+                  <div class="font-bold text-slate-800">الهيئة التعليمية والإدارية والتربوية</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 2,
+          badgeColor: 'pink',
+          badgeText: 'شريحة ٢ — الترحيب وميثاق الورشة',
+          title: 'أهلًا وسهلًا بمنسوبات ابتدائية أسماء بنت الحارث',
+          subtitle: 'مساحة مهنية للتعلم المشترك وتبادل الخبرات وبناء الممارسات الدامجة',
+          notes: 'نؤكد على الاحترام المتبادل والسرية المهنية، وأن كل سؤال أو تجربة صفية تُطرح في هذه الورشة هي خطوة نحو تحسين تجربة الطالبة.',
+          render: () => `
+            <div class="space-y-5">
+              <p class="text-lg text-slate-700 font-semibold">
+                نرحب بكن في هذا اللقاء التربوي التفاعلي الذي يجمع بين المعرفة الحقوقية والتطبيق الصفي العملي لدعم طالبات اضطراب طيف التوحد.
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-[#F3E8FF] p-5 border border-purple-200">
+                  <h3 class="font-extrabold text-[#5B21B6] text-lg mb-2">ميثاق المشاركة التفاعلية</h3>
+                  <ul class="list-disc pr-5 space-y-2 text-slate-800 font-medium">
+                    <li>المشاركة الفاعلة في الأنشطة والمواقف الصفية.</li>
+                    <li>احترام التنوع في الخبرات والآراء التربوية.</li>
+                    <li>صون خصوصية الطالبات والالتزام بالسرية التامة.</li>
+                  </ul>
+                </div>
+                <div class="rounded-2xl bg-[#DCFCE7] p-5 border border-emerald-200">
+                  <h3 class="font-extrabold text-[#166534] text-lg mb-2">رحلة المشاركة والشهادة</h3>
+                  <p class="text-slate-800 font-medium leading-relaxed">
+                    تبدأ رحلتك بتسجيل البيانات والقياس القبلي، ثم قراءة الشرائح كاملة (١٠٠٪)، يليها القياس البعدي وتقييم الورشة لاستخراج الشهادة الإلكترونية العرضية باسمك وحفظها في السجل.
+                  </p>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 3,
+          badgeColor: 'blue',
+          badgeText: 'شريحة ٣ — المحاور الرئيسية',
+          title: 'المحاور الرئيسية للورشة التدريبية',
+          subtitle: 'خمسة محاور متكاملة تربط الأنظمة بالواقع الصفي اليومي',
+          notes: 'نستعرض المحاور الخمسة بوضوح لتعرف المشاركات كيف تترابط الحقوق والأنظمة مع فهم الخصائص وتهيئة البيئة وإدارة السلوك والتطبيق العملي.',
+          render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#E0F2FE] p-5 border border-sky-200">
+                <div class="font-extrabold text-[#075985] text-lg">١. الحقوق والتشريعات الوطنية</div>
+                <p class="text-slate-700 font-medium mt-1">حق التعليم والمشاركة والترتيبات التيسيرية في الأنظمة السعودية.</p>
+              </div>
+              <div class="rounded-2xl bg-[#F3E8FF] p-5 border border-purple-200">
+                <div class="font-extrabold text-[#5B21B6] text-lg">٢. فهم اضطراب طيف التوحد</div>
+                <p class="text-slate-700 font-medium mt-1">الخصائص النمائية والحسية والتواصلية وتصحيح المفاهيم الشائعة.</p>
+              </div>
+              <div class="rounded-2xl bg-[#DCFCE7] p-5 border border-emerald-200">
+                <div class="font-extrabold text-[#166534] text-lg">٣. البيئة الصفية والتدريس الدامج</div>
+                <p class="text-slate-700 font-medium mt-1">التهيئة الحسية والبصرية، التمايز، التكييفات، والتواصل الفعال.</p>
+              </div>
+              <div class="rounded-2xl bg-[#FCE7F3] p-5 border border-pink-200">
+                <div class="font-extrabold text-[#9D174D] text-lg">٤. السلوك والوقاية من التنمر والتكامل</div>
+                <p class="text-slate-700 font-medium mt-1">إدارة السلوك بمهنية، حماية الكرامة، وأدوار الأسرة والإدارة والمعلمات.</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 4,
+          badgeColor: 'green',
+          badgeText: 'شريحة ٤ — أهداف الورشة',
+          title: 'الأهداف التوعوية والمهنية للورشة',
+          subtitle: 'ما الذي ستكتسبه المشاركة وتطبقه في بيئتها المدرسية؟',
+          notes: 'نركز على الأهداف القابلة للتطبيق المباشر داخل الفصول الدراسية والمرافق المدرسية بدءًا من اليوم التالي.',
+          render: () => `
+            <div class="space-y-3">
+              <div class="rounded-2xl bg-[#DCFCE7] p-4 border border-emerald-200 font-bold text-slate-800">
+                <span class="ar-num text-[#166534] font-extrabold">١.</span> ترسيخ مفهوم الدمج الشامل كحق تعليمي وإنساني ونظامي أصيل للطالبات.
+              </div>
+              <div class="rounded-2xl bg-[#E0F2FE] p-4 border border-sky-200 font-bold text-slate-800">
+                <span class="ar-num text-[#075985] font-extrabold">٢.</span> تعميق فهم خصائص اضطراب طيف التوحد وتصحيح المفاهيم الخاطئة حوله.
+              </div>
+              <div class="rounded-2xl bg-[#F3E8FF] p-4 border border-purple-200 font-bold text-slate-800">
+                <span class="ar-num text-[#5B21B6] font-extrabold">٣.</span> تمكين المعلمات من تهيئة البيئة الصفية وتطبيق التمايز والتكييفات والدعم البصري.
+              </div>
+              <div class="rounded-2xl bg-[#FCE7F3] p-4 border border-pink-200 font-bold text-slate-800">
+                <span class="ar-num text-[#9D174D] font-extrabold">٤.</span> تعزيز مهارات التعامل الإيجابي مع السلوكيات والوقاية من التنمر وتكامل الأدوار.
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 5,
+          badgeColor: 'purple',
+          badgeText: 'شريحة ٥ — حقوق الطالبات والأنظمة',
+          title: 'حقوق الطالبات ذوات الإعاقة والأنظمة الوطنية',
+          subtitle: 'الدمج التربوي واجب نظامي وتنظيمي يكفل تكافؤ الفرص التعليمية',
+          notes: 'الأنظمة واللوائح التعليمية والوطنية في المملكة تؤكد على منع التمييز وتوفير الترتيبات التيسيرية وتمكين الأشخاص ذوي الإعاقة من التعليم الدامج.',
+          render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#F3E8FF] p-5 border border-purple-200">
+                <h3 class="font-extrabold text-[#5B21B6] text-lg mb-2">الحقوق الأساسية في المدرسة</h3>
+                <ul class="list-disc pr-5 space-y-2 text-slate-800 font-medium">
+                  <li>الحق في الالتحاق بالتعليم العام الدامج وفق الاحتياج.</li>
+                  <li>الحق في الحصول على الترتيبات التيسيرية والتكييفات المناسبة.</li>
+                  <li>الحق في بيئة تعليمية آمنة تحترم الكرامة والخصوصية.</li>
+                </ul>
+              </div>
+              <div class="rounded-2xl bg-[#E0F2FE] p-5 border border-sky-200">
+                <h3 class="font-extrabold text-[#075985] text-lg mb-2">الإطار النظامي والتنظيمي</h3>
+                <ul class="list-disc pr-5 space-y-2 text-slate-800 font-medium">
+                  <li>نظام حقوق الأشخاص ذوي الإعاقة وأدلة وزارة التعليم للتربية الخاصة.</li>
+                  <li>منع كافة أشكال الإهمال أو التمييز أو الحرمان من المشاركة.</li>
+                  <li>المتابعة التربوية المستمرة لضمان جودة الخدمات التعليمية.</li>
+                </ul>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 6,
+          badgeColor: 'blue',
+          badgeText: 'شريحة ٦ — خصائص طيف التوحد',
+          title: 'خصائص اضطراب طيف التوحد',
+          subtitle: 'فهم الجوانب النمائية والحسية والتواصلية لكل طالبة على حدة',
+          notes: 'نذكّر بأن «الطيف» يعني تنوعًا كبيرًا؛ فقد تتقن طالبة مهارة لغوية وتحتاج دعمًا حسيًا، وأخرى تتفوق بصريًا وتحتاج دعمًا في التفاعل الاجتماعي.',
+          render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-2xl bg-[#E0F2FE] p-5 border border-sky-200">
+                <h3 class="font-extrabold text-[#075985] text-lg mb-2">التواصل والتفاعل الاجتماعي</h3>
+                <p class="text-slate-700 font-medium">اختلاف في فهم الإشارات الاجتماعية أو بدء الحوار أو الحفاظ على التواصل البصري المستمر.</p>
+              </div>
+              <div class="rounded-2xl bg-[#DCFCE7] p-5 border border-emerald-200">
+                <h3 class="font-extrabold text-[#166534] text-lg mb-2">الاستجابة الحسية</h3>
+                <p class="text-slate-700 font-medium">فرط حساسية أو قلة حساسية تجاه الأصوات، الإضاءة، اللمس، الروائح، أو الحركة.</p>
+              </div>
+              <div class="rounded-2xl bg-[#FCE7F3] p-5 border border-pink-200">
+                <h3 class="font-extrabold text-[#9D174D] text-lg mb-2">الروتين والاهتمامات</h3>
+                <p class="text-slate-700 font-medium">تفضيل النظام والوضوح والتنبؤ بما سيحدث، مع وجود اهتمامات مركزة ومتميزة أحيانًا.</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 7,
+          badgeColor: 'pink',
+          badgeText: 'شريحة ٧ — تصحيح المفاهيم',
+          title: 'تصحيح المفاهيم الخاطئة حول طالبات التوحد',
+          subtitle: 'نفرّق بين المعتقدات الشائعة غير الدقيقة وبين الفهم التربوي السليم',
+          notes: 'تصحيح المفاهيم الخاطئة يزيل العوائق الذهنية ويفتح الباب لتوقعات إيجابية وممارسات صفية أكثر إنصافًا.',
+          render: () => `
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-[#FCE7F3] p-4 border border-pink-200">
+                  <div class="text-xs font-extrabold text-[#9D174D] mb-1">مفهوم خاطئ</div>
+                  <div class="font-bold text-slate-800">«طالبة التوحد لا ترغب في وجود زميلات أو مشاركة.»</div>
+                </div>
+                <div class="rounded-2xl bg-[#DCFCE7] p-4 border border-emerald-200">
+                  <div class="text-xs font-extrabold text-[#166534] mb-1">التصحيح التربوي</div>
+                  <div class="font-bold text-slate-800">كثير من الطالبات يرغبن في التفاعل ولكن يحتجن تهيئة ووساطة مناسبة.</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-[#FCE7F3] p-4 border border-pink-200">
+                  <div class="text-xs font-extrabold text-[#9D174D] mb-1">مفهوم خاطئ</div>
+                  <div class="font-bold text-slate-800">«قلة الكلام تعني عدم الفهم أو عدم القدرة على التعلم.»</div>
+                </div>
+                <div class="rounded-2xl bg-[#DCFCE7] p-4 border border-emerald-200">
+                  <div class="text-xs font-extrabold text-[#166534] mb-1">التصحيح التربوي</div>
+                  <div class="font-bold text-slate-800">الفهم قد يكون مرتفعًا جدًا رغم محدودية الكلام، وتُعد الوسائل البصرية مفتاحًا للتعبير.</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 8,
+          badgeColor: 'purple',
+          badgeText: 'شريحة ٨ — الدمج الحقيقي مقابل الشكلي',
+          title: 'الدمج الحقيقي مقابل الدمج الشكلي',
+          subtitle: 'المقعد وحده لا يصنع الدمج؛ بل المشاركة الحقيقية والدعم الفعّال',
+          notes: 'نسأل أنفسنا: هل الطالبة جزء من خبرات التعلم والانتماء الصفي، أم أنها تجلس في الركن دون تفاعل أو تكييف؟',
+          render: () => `
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse rounded-xl overflow-hidden">
+                <thead>
+                  <tr class="bg-[#F3E8FF] text-[#5B21B6]">
+                    <th class="p-3.5 border border-purple-200 font-extrabold">الجانب</th>
+                    <th class="p-3.5 border border-purple-200 font-extrabold">الدمج الشكلي</th>
+                    <th class="p-3.5 border border-purple-200 font-extrabold">الدمج الحقيقي</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white text-slate-800 font-medium">
+                  <tr>
+                    <td class="p-3.5 border border-slate-200 font-bold">المشاركة في الدرس</td>
+                    <td class="p-3.5 border border-slate-200">نشاط منفصل أو تلوين عشوائي بعيد عن الهدف</td>
+                    <td class="p-3.5 border border-slate-200 bg-[#DCFCE7]/50 font-semibold">مشاركة في هدف الدرس بأنشطة مكيّفة ودعم مناسب</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 border border-slate-200 font-bold">التفاعل الاجتماعي</td>
+                    <td class="p-3.5 border border-slate-200">حضور صامت دون إشراك أو تيسير للعلاقات</td>
+                    <td class="p-3.5 border border-slate-200 bg-[#DCFCE7]/50 font-semibold">تفاعل منظّم وصداقات داعمة وقبول متبادل</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 border border-slate-200 font-bold">التنسيق المهني</td>
+                    <td class="p-3.5 border border-slate-200">فصل تام بين التعليم العام والتربية الخاصة</td>
+                    <td class="p-3.5 border border-slate-200 bg-[#DCFCE7]/50 font-semibold">تخطيط وتعاون مستمر مع الأسرة وفريق التربية الخاصة</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `
+        },
+        {
+          id: 9,
+          badgeColor: 'green',
+          badgeText: 'شريحة ٩ — دور معلمة التعليم العام',
+          title: 'دور معلمة التعليم العام في الصف الدامج',
+          subtitle: 'محور أساسي في بناء ثقافة القبول وتيسير التعلم للجميع',
+          notes: 'معلمة التعليم العام هي قدوة الطالبات؛ فطريقة ترحيبها وتقديرها لجهود الطالبة تحدد مناخ الفصل بأكمله.',
+          render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#DCFCE7] p-5 border border-emerald-200">
+                <h3 class="font-extrabold text-[#166534] text-lg mb-2">في التخطيط والتدريس</h3>
+                <p class="text-slate-800 font-medium">تضمين أهداف وأنشطة مرنة تراعي الفروق الفردية وتوضح الخطوات بصريًا.</p>
+              </div>
+              <div class="rounded-2xl bg-[#E0F2FE] p-5 border border-sky-200">
+                <h3 class="font-extrabold text-[#075985] text-lg mb-2">في المناخ الصفي</h3>
+                <p class="text-slate-800 font-medium">تعزيز روح التعاون والاحترام وتهيئة أقران داعمين بإيجابية واتزان.</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 10,
+          badgeColor: 'blue',
+          badgeText: 'شريحة ١٠ — دور معلمة التربية الخاصة',
+          title: 'دور معلمة التربية الخاصة والإسناد التربوي',
+          subtitle: 'شراكة فنية لتصميم الخطط الفردية وتوفير الأدوات والاستراتيجيات',
+          notes: 'التكامل بين معلمة التربية الخاصة ومعلمة التعليم العام يختصر الجهد ويوفر حلولًا عملية دقيقة لكل طالبة.',
+          render: () => `
+            <div class="space-y-3">
+              <div class="rounded-2xl bg-[#E0F2FE] p-4 border border-sky-200 font-bold text-slate-800">
+                • إعداد وتحديث البرنامج التربوي الفردي وتوضيح نقاط القوة والاحتياج.
+              </div>
+              <div class="rounded-2xl bg-[#F3E8FF] p-4 border border-purple-200 font-bold text-slate-800">
+                • تقديم الجداول البصرية وبطاقات التواصل والخطط السلوكية الإيجابية.
+              </div>
+              <div class="rounded-2xl bg-[#DCFCE7] p-4 border border-emerald-200 font-bold text-slate-800">
+                • تبادل التغذية الراجعة المنتظمة حول تقدم الطالبة في الصف العام وغرفة المصادر/الدمج.
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 11,
+          badgeColor: 'pink',
+          badgeText: 'شريحة ١١ — دور الأسرة والإدارة',
+          title: 'دور الأسرة والقيادة المدرسية',
+          subtitle: 'شراكة متكاملة تضمن الاستمرارية والتمكين داخل المدرسة والمنزل',
+          notes: 'الأسرة هي الخبير الأول بابنتها، والقيادة المدرسية هي المظلة الداعمة للسياسات والتهيئة والوعي المجتمعي.',
+          render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#FCE7F3] p-5 border border-pink-200">
+                <h3 class="font-extrabold text-[#9D174D] text-lg mb-2">دور الأسرة</h3>
+                <p class="text-slate-800 font-medium">مشاركة المعلومات المفيدة عن ميول الطالبة ومثيراتها، وتعميم المهارات في المنزل، والتواصل البنّاء مع المدرسة.</p>
+              </div>
+              <div class="rounded-2xl bg-[#F3E8FF] p-5 border border-purple-200">
+                <h3 class="font-extrabold text-[#5B21B6] text-lg mb-2">دور الإدارة المدرسية</h3>
+                <p class="text-slate-800 font-medium">تيسير الجداول والتجهيزات، ودعم البرامج التدريبية، ومتابعة تطبيق الأنظمة وحماية حقوق الطالبات.</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 12,
+          badgeColor: 'green',
+          badgeText: 'شريحة ١٢ — تهيئة البيئة الصفية',
+          title: 'تهيئة البيئة الصفية الحسية والمكانية',
+          subtitle: 'بيئة منظمة ومريحة تقلل التشتت وتدعم التركيز والاطمئنان',
+          notes: 'المقعد المناسب، وتقليل الفوضى البصرية والسمعية على الجدران، وتخصيص مكان هادئ عند الحاجة، كلها عناصر ترفع جاهزية الطالبة للتعلم.',
+          render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-2xl bg-[#DCFCE7] p-5 border border-emerald-200">
+                <h3 class="font-extrabold text-[#166534] text-lg mb-1">الموقع والمقعد</h3>
+                <p class="text-slate-700 font-medium">اختيار موقع يوازن بين سهولة متابعة المعلمة وتقليل المشتتات الحسية المباشرة.</p>
+              </div>
+              <div class="rounded-2xl bg-[#E0F2FE] p-5 border border-sky-200">
+                <h3 class="font-extrabold text-[#075985] text-lg mb-1">البيئة الحسية</h3>
+                <p class="text-slate-700 font-medium">مراعاة الإضاءة والضوضاء المفاجئة وتوفير أدوات تهدئة مسموحة عند اللزوم.</p>
+              </div>
+              <div class="rounded-2xl bg-[#F3E8FF] p-5 border border-purple-200">
+                <h3 class="font-extrabold text-[#5B21B6] text-lg mb-1">تنظيم الأركان</h3>
+                <p class="text-slate-700 font-medium">وضوح أماكن الأدوات والواجبات والمساحات لتشجيع الاستقلالية.</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 13,
+          badgeColor: 'purple',
+          badgeText: 'شريحة ١٣ — الروتين والجدول البصري',
+          title: 'أهمية الروتين والجدول البصري',
+          subtitle: 'الوضوح المسبق يقلل القلق ويساعد الطالبة على الانتقال السلس بين الأنشطة',
+          notes: 'عندما تعرف الطالبة ماذا سيحدث الآن وماذا سيأتي بعده، يقل توترها ويزداد تعاونها أثناء الانتقال بين المهام أو الحصص.',
+          render: () => `
+            <div class="space-y-4">
+              <p class="text-slate-700 font-semibold">
+                الجدول البصري يعرض تسلسل الأنشطة اليومية أو خطوات المهمة باستخدام صور أو رموز أو كلمات واضحة في متناول نظر الطالبة.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div class="rounded-xl bg-[#E0F2FE] p-4 border border-sky-200 text-center">
+                  <div class="font-extrabold text-[#075985]">الخطوة ١</div>
+                  <div class="font-bold text-slate-800 mt-1">الدخول والتهيئة</div>
+                </div>
+                <div class="rounded-xl bg-[#F3E8FF] p-4 border border-purple-200 text-center">
+                  <div class="font-extrabold text-[#5B21B6]">الخطوة ٢</div>
+                  <div class="font-bold text-slate-800 mt-1">النشاط التعليمي</div>
+                </div>
+                <div class="rounded-xl bg-[#DCFCE7] p-4 border border-emerald-200 text-center">
+                  <div class="font-extrabold text-[#166534]">الخطوة ٣</div>
+                  <div class="font-bold text-slate-800 mt-1">المشاركة والتطبيق</div>
+                </div>
+                <div class="rounded-xl bg-[#FCE7F3] p-4 border border-pink-200 text-center">
+                  <div class="font-extrabold text-[#9D174D]">الخطوة ٤</div>
+                  <div class="font-bold text-slate-800 mt-1">الختام والتعزيز</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 14,
+          badgeColor: 'blue',
+          badgeText: 'شريحة ١٤ — استراتيجيات التدريس الدامج',
+          title: 'استراتيجيات التدريس الفعّالة لطالبات التوحد',
+          subtitle: 'أساليب عملية تدعم الفهم والانتباه وتبني الثقة بالنفس',
+          notes: 'النمذجة العملية وتجزئة المهام والتعزيز الإيجابي الفوري والمحدد تجعل المطلوب واضحًا وممكنًا.',
+          render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#E0F2FE] p-4 border border-sky-200">
+                <h3 class="font-extrabold text-[#075985]">النمذجة وتجزئة المهام</h3>
+                <p class="text-slate-700 font-medium mt-1">عرض نموذج واضح وتقسيم المهمة الكبيرة إلى خطوات قصيرة متتابعة.</p>
+              </div>
+              <div class="rounded-2xl bg-[#DCFCE7] p-4 border border-emerald-200">
+                <h3 class="font-extrabold text-[#166534]">التعزيز الإيجابي الفوري</h3>
+                <p class="text-slate-700 font-medium mt-1">تحديد السلوك الإيجابي المحمود وتقديم الثناء أو التعزيز المناسب فور حدوثه.</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 15,
+          badgeColor: 'green',
+          badgeText: 'شريحة ١٥ — التمايز والتكييفات',
+          title: 'التمايز التعليمي والتكييفات الصفية',
+          subtitle: 'تنويع طرق العرض والأنشطة والتقويم لتلبية احتياجات كل طالبة',
+          notes: 'نفرّق بين التكييف الذي ييسّر الوصول للتعلم دون إخلال بجوهر الهدف، وبين خفض التوقعات بلا مبرر.',
+          render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-2xl bg-[#DCFCE7] p-4 border border-emerald-200">
+                <h3 class="font-extrabold text-[#166534]">تكييف المحتوى</h3>
+                <p class="text-slate-700 font-medium mt-1">دعم النصوص بالصور والمجسمات وتوضيح المفردات الجديدة.</p>
+              </div>
+              <div class="rounded-2xl bg-[#F3E8FF] p-4 border border-purple-200">
+                <h3 class="font-extrabold text-[#5B21B6]">تكييف الأنشطة</h3>
+                <p class="text-slate-700 font-medium mt-1">إتاحة خيارات متعددة للمشاركة كالعمل الثنائي أو البطاقات أو الكتابة المختصرة.</p>
+              </div>
+              <div class="rounded-2xl bg-[#E0F2FE] p-4 border border-sky-200">
+                <h3 class="font-extrabold text-[#075985]">تكييف الوقت والتقويم</h3>
+                <p class="text-slate-700 font-medium mt-1">منح زمن إضافي مناسب أو أسئلة واضحة ومباشرة تقيس الفهم بدقة.</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 16,
+          badgeColor: 'purple',
+          badgeText: 'شريحة ١٦ — التواصل الفعال',
+          title: 'مهارات التواصل الفعال والدعم البصري',
+          subtitle: 'لغة واضحة ومباشرة تحترم طريقة معالجة المعلومات لدى الطالبة',
+          notes: 'تجنب الجمل الطويلة أو الكنايات الغامضة عند إعطاء التوجيه، ومنح الطالبة ثوانٍ إضافية لصياغة استجابتها.',
+          render: () => `
+            <div class="space-y-3">
+              <div class="rounded-2xl bg-[#F3E8FF] p-4 border border-purple-200 font-bold text-slate-800">
+                • استخدام جمل قصيرة ومحددة بدلًا من سلسلة طويلة من الأوامر المتلاحقة.
+              </div>
+              <div class="rounded-2xl bg-[#E0F2FE] p-4 border border-sky-200 font-bold text-slate-800">
+                • منح «زمن انتظار» كافٍ بعد السؤال قبل تكراره أو الإجابة نيابة عن الطالبة.
+              </div>
+              <div class="rounded-2xl bg-[#DCFCE7] p-4 border border-emerald-200 font-bold text-slate-800">
+                • الربط بين الكلمة والصورة أو الإشارة الواضحة لتعزيز الاستيعاب.
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 17,
+          badgeColor: 'pink',
+          badgeText: 'شريحة ١٧ — إدارة السلوك والوقاية من التنمر',
+          title: 'التعامل الإيجابي مع السلوك والوقاية من التنمر',
+          subtitle: 'فهم دوافع السلوك وصون الكرامة وبناء بيئة آمنة خالية من الإساءة',
+          notes: 'السلوك الصعب غالبًا ما يعبر عن إرهاق حسي أو إحباط أو صعوبة تواصل. الوقاية من التنمر مسؤولية جماعية تبدأ بالوعي والقدوة والمتابعة.',
+          render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#FCE7F3] p-5 border border-pink-200">
+                <h3 class="font-extrabold text-[#9D174D] text-lg mb-2">إدارة السلوك بمهنية</h3>
+                <p class="text-slate-800 font-medium">ملاحظة المثيرات والنتائج، وتوجيه السلوك البديل الإيجابي بهدوء دون إهانة أو إحراج.</p>
+              </div>
+              <div class="rounded-2xl bg-[#DCFCE7] p-5 border border-emerald-200">
+                <h3 class="font-extrabold text-[#166534] text-lg mb-2">الوقاية من التنمر وحماية الخصوصية</h3>
+                <p class="text-slate-800 font-medium">نشر ثقافة الاحترام، والتدخل الفوري ضد أي سخرية أو إقصاء، والحفاظ التام على خصوصية الطالبة.</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 18,
+          badgeColor: 'blue',
+          badgeText: 'شريحة ١٨ — نشاط تفاعلي ١ (تصحيح العبارات)',
+          title: 'نشاط تفاعلي: تحويل التوجيه إلى صياغة دامجة وواضحة',
+          subtitle: 'اختاري الصياغة الأكثر فاعلية ووضوحًا لطالبة على طيف التوحد',
+          notes: 'نناقش كيف أن الصياغة المختصرة الإيجابية تساعد الطالبة على فهم المطلوب دون ارتباك.',
+          render: () => `
+            <div class="space-y-4">
+              <p class="font-bold text-slate-800">
+                تريد المعلمة أن تنهي الطالبة حل مسألتين ثم تنتقل إلى نشاط القراءة. أي صياغة أفضل؟
+              </p>
+              <div class="grid grid-cols-1 gap-3">
+                <button type="button" data-activity-choice="act1" data-choice="a" data-correct="false"
+                  class="text-right p-4 rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-[#FCE7F3] font-bold text-slate-800 cursor-pointer">
+                  ١. «ليش ما خلصتي بسرعة؟ الكل خلص وأنتِ لسه قاعدة مكانك، يلا بسرعة!»
+                </button>
+                <button type="button" data-activity-choice="act1" data-choice="b" data-correct="true"
+                  class="text-right p-4 rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-[#DCFCE7] font-bold text-slate-800 cursor-pointer">
+                  ٢. «أولًا: نحل مسألتين معًا، ثم: ننتقل إلى بطاقة القراءة.» (مع إشارة بصرية واضحة)
+                </button>
+              </div>
+              <div id="feedback_act1" class="hidden rounded-2xl p-4 font-bold"></div>
+            </div>
+          `
+        },
+        {
+          id: 19,
+          badgeColor: 'green',
+          badgeText: 'شريحة ١٩ — نشاط تفاعلي ٢ (موقف صفي)',
+          title: 'موقف تطبيقي: استجابة حسية أثناء العمل الجماعي',
+          subtitle: 'حددي التصرف التربوي الداعم عند ظهور علامات التوتر الحسي',
+          notes: 'المرونة وتوفير خيار آمن يحفظان مشاركة الطالبة ويمنعان تصاعد التوتر.',
+          render: () => `
+            <div class="space-y-4">
+              <p class="font-bold text-slate-800">
+                أثناء عمل مجموعة صفية، بدت الطالبة متوترة وغطت أذنيها بسبب ارتفاع الأصوات. ما الإجراء الأنسب؟
+              </p>
+              <div class="grid grid-cols-1 gap-3">
+                <button type="button" data-activity-choice="act2" data-choice="a" data-correct="true"
+                  class="text-right p-4 rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-[#DCFCE7] font-bold text-slate-800 cursor-pointer">
+                  أ. تهدئة مستوى الصوت في الصف وإتاحة مساحة هادئة قصيرة أو سماعة عازلة ثم العودة للمشاركة.
+                </button>
+                <button type="button" data-activity-choice="act2" data-choice="b" data-correct="false"
+                  class="text-right p-4 rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-[#FCE7F3] font-bold text-slate-800 cursor-pointer">
+                  ب. إقصاؤها من النشاط بقية اليوم دون توضيح أو متابعة.
+                </button>
+              </div>
+              <div id="feedback_act2" class="hidden rounded-2xl p-4 font-bold"></div>
+            </div>
+          `
+        },
+        {
+          id: 20,
+          badgeColor: 'purple',
+          badgeText: 'شريحة ٢٠ — نشاط تفاعلي ٣ (تكييف الأنشطة)',
+          title: 'موقف تطبيقي: تكييف نشاط صفي دون إقصاء',
+          subtitle: 'كيف نُشرك الطالبة في هدف الدرس مع مراعاة قدراتها؟',
+          notes: 'المشاركة لا تعني تطابق الأداء في كل تفصيل، بل تعني حضورًا ذا معنى وتقدمًا شخصيًا واضحًا.',
+          render: () => `
+            <div class="space-y-4">
+              <p class="font-bold text-slate-800">
+                في درس تصنيف المفردات أو الأعداد، كيف نطبّق مبدأ التمايز والتكييف؟
+              </p>
+              <div class="grid grid-cols-1 gap-3">
+                <button type="button" data-activity-choice="act3" data-choice="a" data-correct="true"
+                  class="text-right p-4 rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-[#DCFCE7] font-bold text-slate-800 cursor-pointer">
+                  أ. تقديم بطاقات مصورة وواضحة ضمن نفس الهدف وتقسيم المهمة إلى خطوات قصيرة مع تعزيز المحاولة.
+                </button>
+                <button type="button" data-activity-choice="act3" data-choice="b" data-correct="false"
+                  class="text-right p-4 rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-[#FCE7F3] font-bold text-slate-800 cursor-pointer">
+                  ب. تجاهل الطالبة تمامًا لأن المهمة تتطلب تركيزًا طويلًا.
+                </button>
+              </div>
+              <div id="feedback_act3" class="hidden rounded-2xl p-4 font-bold"></div>
+            </div>
+          `
+        },
+        {
+          id: 21,
+          badgeColor: 'blue',
+          badgeText: 'شريحة ٢١ — تعليمات تنفيذ الورشة',
+          title: 'تعليمات تنفيذ الورشة والمشاركة الإلكترونية',
+          subtitle: 'خطوات واضحة لتنفيذ الورشة حضورياً أو عن بُعد واستخراج الشهادة',
+          notes: 'يمكن للمنسقة أو المدربة عرض الشرائح وتفعيل النقاش، كما يمكن لكل مشاركة التفاعل مباشرة وإتمام المراحل المطلوبة لاستخراج شهادتها.',
+          render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#E0F2FE] p-5 border border-sky-200">
+                <h3 class="font-extrabold text-[#075985] text-lg mb-2">١. التسجيل والقياس القبلي</h3>
+                <p class="text-slate-700 font-medium">ابدئي بتسجيل بياناتك ثم إتمام أسئلة القياس القبلي لقياس نقطة البداية بدقة.</p>
+              </div>
+              <div class="rounded-2xl bg-[#F3E8FF] p-5 border border-purple-200">
+                <h3 class="font-extrabold text-[#5B21B6] text-lg mb-2">٢. استعراض الشرائح والأنشطة</h3>
+                <p class="text-slate-700 font-medium">تنقلي بين الشرائح حتى إتمام قراءة ١٠٠٪ من الشرائح والتفاعل مع الأنشطة وملاحظات المدربة.</p>
+              </div>
+              <div class="rounded-2xl bg-[#DCFCE7] p-5 border border-emerald-200">
+                <h3 class="font-extrabold text-[#166534] text-lg mb-2">٣. القياس البعدي والتقييم</h3>
+                <p class="text-slate-700 font-medium">أجيبي عن القياس البعدي لمقارنة النتائج وحساب نسبة التحسن، ثم قيّمي الورشة.</p>
+              </div>
+              <div class="rounded-2xl bg-[#FCE7F3] p-5 border border-pink-200">
+                <h3 class="font-extrabold text-[#9D174D] text-lg mb-2">٤. استخراج الشهادة وحفظ السجل</h3>
+                <p class="text-slate-700 font-medium">بعد استيفاء الشروط، أصدري شهادتك العرضية واحفظيها PDF أو PNG، وسيُحفظ اسمك في السجل تلقائيًا.</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 22,
+          badgeColor: 'green',
+          badgeText: 'شريحة ٢٢ — تسجيل المشاركة',
+          title: 'تسجيل بيانات المشاركة في الورشة',
+          subtitle: 'سجّلي بياناتك الأساسية ليتم ربطها بمسارك وسجل المشاركات والشهادة',
+          notes: 'حفظ البيانات هنا يسهم في إعداد الشهادة باسمك الصحيح وتسجيل مشاركتك في سجل المشاركات الدائم.',
+          render: () => `
+            <div class="space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="regNameInput" class="block font-bold text-slate-800 mb-1.5">الاسم الكامل للمشاركة *</label>
+                  <input id="regNameInput" type="text" value="${escapeHtml(state.regName)}"
+                    placeholder="اكتبي الاسم الثلاثي أو الكامل"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold focus:outline-none focus:border-[#5B21B6]" />
+                </div>
+                <div>
+                  <label for="regRoleSelect" class="block font-bold text-slate-800 mb-1.5">الصفة / الدور الوظيفي</label>
+                  <select id="regRoleSelect" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold focus:outline-none focus:border-[#5B21B6]">
+                    <option value="معلمة تعليم عام" ${state.regRole === 'معلمة تعليم عام' ? 'selected' : ''}>معلمة تعليم عام</option>
+                    <option value="معلمة تربية خاصة" ${state.regRole === 'معلمة تربية خاصة' ? 'selected' : ''}>معلمة تربية خاصة</option>
+                    <option value="قيادة / هيئة إدارية" ${state.regRole === 'قيادة / هيئة إدارية' ? 'selected' : ''}>قيادة / هيئة إدارية</option>
+                    <option value="هيئة تعليمية / مشاركة" ${state.regRole === 'هيئة تعليمية / مشاركة' ? 'selected' : ''}>هيئة تعليمية / مشاركة</option>
+                  </select>
+                </div>
+                <div class="md:col-span-2">
+                  <label for="regSchoolInput" class="block font-bold text-slate-800 mb-1.5">المدرسة / الجهة</label>
+                  <input id="regSchoolInput" type="text" value="${escapeHtml(state.regSchool)}"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold focus:outline-none focus:border-[#5B21B6]" />
+                </div>
+              </div>
+
+              <label class="flex items-start gap-3 rounded-2xl bg-[#F3E8FF]/70 p-4 border border-purple-200 cursor-pointer">
+                <input id="regAgreeCheckbox" type="checkbox" ${state.regAgreed ? 'checked' : ''} class="mt-1 w-5 h-5 accent-[#5B21B6]" />
+                <span class="font-bold text-slate-800 text-base">
+                  أقر بمشاركتي في الورشة والتزامي بصون حقوق الطالبات وخصوصيتهن وتطبيق الممارسات الدامجة.
+                </span>
+              </label>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" id="saveRegBtn" class="btn-primary">
+                  حفظ واعتماد التسجيل
+                </button>
+                ${state.regSubmitted ? `<span class="px-3.5 py-2 rounded-xl bg-[#DCFCE7] text-[#166534] font-bold text-sm">تم اعتماد التسجيل بنجاح</span>` : ''}
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 23,
+          badgeColor: 'blue',
+          badgeText: 'شريحة ٢٣ — القياس القبلي',
+          title: 'القياس القبلي لمعرفة المفاهيم والاتجاهات',
+          subtitle: 'أجيبي عن الأسئلة التالية قبل التعمق في بقية المحاور لقياس نقطة البداية',
+          notes: 'القياس القبلي أداة لمعرفة المستوى الأولي ومقارنته بالقياس البعدي، وهو شرط أساسي ضمن شروط إتمام المسار.',
+          render: () => renderQuizBlock('pre', PRE_QUIZ, state.preAnswers, state.preSubmitted, state.preCorrectCount, state.preScorePct)
+        },
+        {
+          id: 24,
+          badgeColor: 'green',
+          badgeText: 'شريحة ٢٤ — القياس البعدي والمقارنة',
+          title: 'القياس البعدي وحساب نسبة التحسن',
+          subtitle: 'قيسي تحسن المعرفة والمهارات بعد استعراض الشرائح ومقارنة النتيجة بالقياس القبلي',
+          notes: 'يُحسب الأداء تلقائيًا بالأرقام العربية الشرقية مع مقارنة واضحة بين القياس القبلي والقياس البعدي.',
+          render: () => `
+            <div class="space-y-6">
+              ${renderComparisonCard()}
+              ${renderQuizBlock('post', POST_QUIZ, state.postAnswers, state.postSubmitted, state.postCorrectCount, state.postScorePct)}
+            </div>
+          `
+        },
+        {
+          id: 25,
+          badgeColor: 'purple',
+          badgeText: 'شريحة ٢٥ — تقييم الورشة',
+          title: 'تقييم الورشة وقياس الأثر',
+          subtitle: 'ملاحظاتك تساعدنا على تطوير البرامج التدريبية والدامجة في المدرسة',
+          notes: 'نقدر رأيك المهني الصادق حول وضوح المحتوى والأنشطة وقابلية التطبيق العملي.',
+          render: () => `
+            <div class="space-y-5">
+              <div>
+                <label class="block font-bold text-slate-800 mb-2">ما مدى وضوح المحتوى وفائدته العملية؟</label>
+                <div class="flex flex-wrap gap-2">
+                  ${[1, 2, 3, 4, 5].map((n) => `
+                    <button type="button" data-eval-rating="${n}"
+                      class="px-4 py-2 rounded-xl font-extrabold border cursor-pointer ${Number(state.evalRating) === n ? 'bg-[#5B21B6] text-white border-[#5B21B6]' : 'bg-white text-slate-800 border-slate-300 hover:bg-[#F3E8FF]'}">
+                      ${toArabicDigits(n)} من ${toArabicDigits(5)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <label for="evalFeedbackInput" class="block font-bold text-slate-800 mb-1.5">مقترحات أو نقاط أعجبتك في الورشة</label>
+                <textarea id="evalFeedbackInput" rows="3" placeholder="اكتبي ملاحظاتك أو مقترحاتك التطويرية..."
+                  class="w-full rounded-xl border border-slate-300 bg-white p-3.5 font-semibold focus:outline-none focus:border-[#5B21B6]">${escapeHtml(state.evalFeedback)}</textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" id="saveEvalBtn" class="btn-primary">حفظ تقييم الورشة</button>
+                ${state.evalSubmitted ? `<span class="px-3.5 py-2 rounded-xl bg-[#DCFCE7] text-[#166534] font-bold text-sm">تم حفظ التقييم (${toArabicDigits(state.evalRating)} / ${toArabicDigits(5)})</span>` : ''}
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 26,
+          badgeColor: 'pink',
+          badgeText: 'شريحة ٢٦ — توصيات عملية',
+          title: 'توصيات عملية للتطبيق المستدام',
+          subtitle: 'خطوات متابعة عملية لتعزيز الدمج داخل ابتدائية أسماء بنت الحارث',
+          notes: 'الاستمرارية في المتابعة الأسبوعية وتبادل الخبرات بين المعلمات يحولان الفكرة إلى ثقافة مدرسية راسخة.',
+          render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#DCFCE7] p-5 border border-emerald-200">
+                <h3 class="font-extrabold text-[#166534] text-lg mb-2">توصيات صفية</h3>
+                <ul class="list-disc pr-5 space-y-2 text-slate-800 font-medium">
+                  <li>اعتماد خطوة دمج واضحة واحدة على الأقل في الخطط الأسبوعية.</li>
+                  <li>استخدام الوسائل البصرية والروتين الواضح وتهيئة الجو الحسي.</li>
+                </ul>
+              </div>
+              <div class="rounded-2xl bg-[#E0F2FE] p-5 border border-sky-200">
+                <h3 class="font-extrabold text-[#075985] text-lg mb-2">توصيات مدرسية وشراكة</h3>
+                <ul class="list-disc pr-5 space-y-2 text-slate-800 font-medium">
+                  <li>عقد لقاءات تنسيقية دورية بين التعليم العام والتربية الخاصة والأسرة.</li>
+                  <li>مواصلة التوعية بحقوق الطالبات والوقاية من التنمر وصون الخصوصية.</li>
+                </ul>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 27,
+          badgeColor: 'blue',
+          badgeText: 'شريحة ٢٧ — سجل المشاركات الدائم',
+          title: 'سجل المشاركات الدائم في المتصفح',
+          subtitle: 'عرض وإدارة وتصدير وطباعة أسماء ونتائج المشاركات المحفوظة تلقائيًا',
+          notes: 'يُحفظ سجل المشاركات تلقائيًا في المتصفح عند التسجيل أو إتمام القياسات أو إصدار الشهادة، ويمكن البحث والفرز والتعديل والحذف والتصدير بصيغة CSV والطباعة.',
+          render: () => renderRegistryView()
+        },
+        {
+          id: 28,
+          badgeColor: 'purple',
+          badgeText: 'شريحة ٢٨ — الشهادة الإلكترونية العرضية',
+          title: 'الشهادة الإلكترونية العرضية (Landscape)',
+          subtitle: 'استخراج الشهادة وتخصيص صيغتها وخلفيتها وحفظها وطباعتها بصورة عرضية',
+          notes: 'يُشترط لإصدار وطباعة وحفظ الشهادة استيفاء التسجيل، والقياس القبلي، وقراءة جميع الشرائح (١٠٠٪)، والقياس البعدي.',
+          render: () => renderCertificateView()
+        }
+      ];
+
+      // =========================================================
+      // ٤. الحالة العامة وحفظها واستعادتها
+      // =========================================================
+      function getDefaultState() {
+        return {
+          slideIndex: 0,
+          readSlides: [1],
+          showNotes: false,
+          regName: '',
+          regRole: 'معلمة تعليم عام',
+          regSchool: 'ابتدائية أسماء بنت الحارث',
+          regAgreed: false,
+          regSubmitted: false,
+          preAnswers: {},
+          preSubmitted: false,
+          preCorrectCount: 0,
+          preScorePct: 0,
+          postAnswers: {},
+          postSubmitted: false,
+          postCorrectCount: 0,
+          postScorePct: 0,
+          evalRating: 5,
+          evalFeedback: '',
+          evalSubmitted: false,
+          activityAnswers: {}
+        };
+      }
+
+      function getDefaultTemplate() {
+        return {
+          participantName: '',
+          role: 'معلمة تعليم عام',
+          school: 'ابتدائية أسماء بنت الحارث',
+          customWording: '',
+          customBgDataUrl: DEFAULT_CERT_BG,
+          customBgName: 'الخلفية العرضية الافتراضية',
+          principalName: 'أحلام سحاقي',
+          implementers: 'زهراء شاجري، سلوى غابي',
+          issuedDateAr: '',
+          issuedNow: false
+        };
+      }
+
+      function loadState() {
+        const base = getDefaultState();
+        try {
+          const raw = localStorage.getItem(STATE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign({}, base, parsed || {});
+          merged.slideIndex = Math.max(0, Math.min(SLIDES.length - 1, Number(merged.slideIndex) || 0));
+          if (!Array.isArray(merged.readSlides) || merged.readSlides.length === 0) {
+            merged.readSlides = [SLIDES[merged.slideIndex].id];
+          }
+          return merged;
+        } catch (e) {
+          return base;
+        }
+      }
+
+      function loadTemplate() {
+        const base = getDefaultTemplate();
+        try {
+          const raw = localStorage.getItem(TEMPLATE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign({}, base, parsed || {});
+          if (!merged.customBgDataUrl) merged.customBgDataUrl = DEFAULT_CERT_BG;
+          if (!merged.principalName) merged.principalName = 'أحلام سحاقي';
+          if (!merged.implementers) merged.implementers = 'زهراء شاجري، سلوى غابي';
+          return merged;
+        } catch (e) {
+          return base;
+        }
+      }
+
+      function loadRegistry() {
+        try {
+          const raw = localStorage.getItem(REGISTRY_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      let state = loadState();
+      let certTemplate = loadTemplate();
+      let participantsRegistry = loadRegistry();
+      let registrySearch = '';
+      let registryRoleFilter = 'ALL';
+      let registrySortBy = 'newest';
+      let editingParticipantId = null;
+
+      function persistAll() {
+        try {
+          localStorage.setItem(STATE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        try {
+          localStorage.setItem(TEMPLATE_KEY, JSON.stringify(certTemplate));
+        } catch (e) {}
+        try {
+          localStorage.setItem(REGISTRY_KEY, JSON.stringify(participantsRegistry));
+        } catch (e) {}
+      }
+
+      // =========================================================
+      // ٥. الإشعارات الفورية والشروط الإلزامية
+      // =========================================================
+      let toastTimer = null;
+      function showToast(message, tone = 'info') {
+        const banner = document.getElementById('toastBanner');
+        const box = document.getElementById('toastBox');
+        const msgEl = document.getElementById('toastMessage');
+        if (!banner || !box || !msgEl) return;
+
+        box.className = 'rounded-2xl px-4 py-3 shadow-lg border font-bold text-base flex items-center justify-between gap-3';
+        if (tone === 'success') {
+          box.classList.add('bg-[#DCFCE7]', 'text-[#166534]', 'border-[#BBF7D0]');
+        } else if (tone === 'warn') {
+          box.classList.add('bg-[#FCE7F3]', 'text-[#9D174D]', 'border-[#FBCFE8]');
+        } else {
+          box.classList.add('bg-[#E0F2FE]', 'text-[#075985]', 'border-[#BAE6FD]');
+        }
+
+        msgEl.textContent = message;
+        banner.classList.remove('hidden');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 4200);
+      }
+
+      function markSlideAsRead(slideId) {
+        if (!Array.isArray(state.readSlides)) state.readSlides = [];
+        if (!state.readSlides.includes(slideId)) {
+          state.readSlides.push(slideId);
+        }
+      }
+
+      function getUnreadSlides() {
+        const readSet = new Set(state.readSlides || []);
+        return SLIDES.filter((s) => !readSet.has(s.id));
+      }
+
+      function getRequirementsStatus() {
+        const unread = getUnreadSlides();
+        const allSlidesRead = unread.length === 0;
+        const regOk = Boolean(state.regSubmitted && (state.regName || '').trim().length >= 2);
+        const preOk = Boolean(state.preSubmitted);
+        const postOk = Boolean(state.postSubmitted);
+        const canIssueCert = regOk && preOk && allSlidesRead && postOk;
+
+        return {
+          regOk,
+          preOk,
+          allSlidesRead,
+          unread,
+          postOk,
+          canIssueCert
+        };
+      }
+
+      // =========================================================
+      // ٦. سجل المشاركات الدائم
+      // =========================================================
+      function recordParticipant(stageLabel = 'تحديث') {
+        const name = (certTemplate.participantName || state.regName || '').trim();
+        if (name.length < 2) return null;
+
+        const role = (state.regRole || certTemplate.role || 'معلمة تعليم عام').trim();
+        const school = (state.regSchool || certTemplate.school || 'ابتدائية أسماء بنت الحارث').trim();
+        const prePct = state.preSubmitted ? Number(state.preScorePct) : null;
+        const postPct = state.postSubmitted ? Number(state.postScorePct) : null;
+        const improvementPct = (prePct !== null && postPct !== null) ? (postPct - prePct) : null;
+        const certIssued = Boolean(certTemplate.issuedNow && (certTemplate.participantName || '').trim());
+        const stamp = formatArabicDateTime(new Date());
+
+        const existingIndex = participantsRegistry.findIndex(
+          (p) => (p.name || '').trim() === name && (p.role || '').trim() === role
+        );
+
+        if (existingIndex !== -1) {
+          const prev = participantsRegistry[existingIndex];
+          participantsRegistry[existingIndex] = {
+            ...prev,
+            name,
+            role,
+            school,
+            prePct: prePct !== null ? prePct : prev.prePct,
+            postPct: postPct !== null ? postPct : prev.postPct,
+            improvementPct: improvementPct !== null ? improvementPct : prev.improvementPct,
+            certIssued: prev.certIssued || certIssued,
+            lastStage: stageLabel,
+            updatedAtAr: stamp
+          };
+          persistAll();
+          return participantsRegistry[existingIndex];
+        }
+
+        const entry = {
+          id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name,
+          role,
+          school,
+          prePct,
+          postPct,
+          improvementPct,
+          certIssued,
+          lastStage: stageLabel,
+          createdAtAr: stamp,
+          updatedAtAr: stamp
+        };
+
+        participantsRegistry.unshift(entry);
+        persistAll();
+        return entry;
+      }
+
+      function getFilteredAndSortedRegistry() {
+        const q = (registrySearch || '').trim().toLowerCase();
+        const list = participantsRegistry.filter((item) => {
+          const okRole = registryRoleFilter === 'ALL' || item.role === registryRoleFilter;
+          const text = `${item.name || ''} ${item.role || ''} ${item.school || ''}`.toLowerCase();
+          const okQuery = !q || text.includes(q);
+          return okRole && okQuery;
+        });
+
+        const sorted = [...list];
+        if (registrySortBy === 'name') {
+          sorted.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ar'));
+        } else if (registrySortBy === 'improvement') {
+          sorted.sort((a, b) => (Number(b.improvementPct ?? -999)) - (Number(a.improvementPct ?? -999)));
+        }
+        return sorted;
+      }
+
+      function exportRegistryCsv() {
+        if (!participantsRegistry.length) {
+          showToast('لا توجد أسماء محفوظة في السجل لتصديرها.', 'warn');
+          return;
+        }
+        const headers = [
+          'الاسم الكامل',
+          'الصفة',
+          'المدرسة',
+          'القياس القبلي (%)',
+          'القياس البعدي (%)',
+          'نسبة التحسن (%)',
+          'حالة الشهادة',
+          'تاريخ ووقت التسجيل'
+        ];
+        const escapeCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const rows = participantsRegistry.map((p) => [
+          p.name || '',
+          p.role || '',
+          p.school || '',
+          p.prePct !== null && p.prePct !== undefined ? toArabicDigits(p.prePct) : '—',
+          p.postPct !== null && p.postPct !== undefined ? toArabicDigits(p.postPct) : '—',
+          p.improvementPct !== null && p.improvementPct !== undefined
+            ? `${p.improvementPct > 0 ? '+' : p.improvementPct < 0 ? '-' : ''}${toArabicDigits(Math.abs(p.improvementPct))}`
+            : '—',
+          p.certIssued ? 'تم الإصدار' : 'قيد المتابعة',
+          p.updatedAtAr || p.createdAtAr || ''
+        ]);
+
+        const csv = '\uFEFF' + [headers, ...rows].map((r) => r.map(escapeCell).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'سجل_مشاركات_ورشة_الدمج.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير سجل المشاركات بصيغة CSV بنجاح.', 'success');
+      }
+
+      function renderRegistryView() {
+        const rows = getFilteredAndSortedRegistry();
+        const total = participantsRegistry.length;
+        const issuedTotal = participantsRegistry.filter((p) => p.certIssued).length;
+
+        return `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#E0F2FE] text-[#075985] font-extrabold text-sm ar-num">
+                  إجمالي المشاركات: ${toArabicDigits(total)}
+                </span>
+                <span class="px-3 py-1 rounded-full bg-[#DCFCE7] text-[#166534] font-extrabold text-sm ar-num">
+                  الشهادات الصادرة: ${toArabicDigits(issuedTotal)}
+                </span>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="manualSaveParticipantBtn" class="btn-primary text-sm">
+                  حفظ الاسم الحالي في السجل
+                </button>
+                <button type="button" id="exportCsvBtn" class="btn-green text-sm">
+                  تصدير CSV
+                </button>
+                <button type="button" id="printRegistryBtn" class="btn-secondary text-sm">
+                  طباعة السجل
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <input id="registrySearchInput" type="text" value="${escapeHtml(registrySearch)}"
+                placeholder="ابحثي بالاسم أو الصفة أو المدرسة..."
+                class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold focus:outline-none focus:border-[#5B21B6]" />
+
+              <select id="registryRoleFilter" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold focus:outline-none focus:border-[#5B21B6]">
+                <option value="ALL" ${registryRoleFilter === 'ALL' ? 'selected' : ''}>جميع الصفات</option>
+                <option value="معلمة تعليم عام" ${registryRoleFilter === 'معلمة تعليم عام' ? 'selected' : ''}>معلمة تعليم عام</option>
+                <option value="معلمة تربية خاصة" ${registryRoleFilter === 'معلمة تربية خاصة' ? 'selected' : ''}>معلمة تربية خاصة</option>
+                <option value="قيادة / هيئة إدارية" ${registryRoleFilter === 'قيادة / هيئة إدارية' ? 'selected' : ''}>قيادة / هيئة إدارية</option>
+                <option value="هيئة تعليمية / مشاركة" ${registryRoleFilter === 'هيئة تعليمية / مشاركة' ? 'selected' : ''}>هيئة تعليمية / مشاركة</option>
+              </select>
+
+              <select id="registrySortSelect" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold focus:outline-none focus:border-[#5B21B6]">
+                <option value="newest" ${registrySortBy === 'newest' ? 'selected' : ''}>الترتيب: الأحدث أولًا</option>
+                <option value="name" ${registrySortBy === 'name' ? 'selected' : ''}>الترتيب: أبجديًا بالاسم</option>
+                <option value="improvement" ${registrySortBy === 'improvement' ? 'selected' : ''}>الترتيب: الأعلى تحسنًا</option>
+              </select>
+            </div>
+
+            ${rows.length === 0 ? `
+              <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6 text-center font-bold text-slate-600">
+                ${total === 0
+                  ? 'لا توجد أسماء محفوظة بعد. عند تسجيل الاسم أو إتمام القياسات أو إصدار الشهادة سيُحفظ هنا تلقائيًا.'
+                  : 'لا توجد نتائج مطابقة للبحث أو التصفية الحالية.'}
+              </div>
+            ` : `
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full border-collapse bg-white text-sm sm:text-base">
+                  <thead>
+                    <tr class="bg-[#F3E8FF] text-[#5B21B6]">
+                      <th class="p-3 border border-purple-100 font-extrabold">#</th>
+                      <th class="p-3 border border-purple-100 font-extrabold">الاسم الكامل</th>
+                      <th class="p-3 border border-purple-100 font-extrabold">الصفة</th>
+                      <th class="p-3 border border-purple-100 font-extrabold">القبلي</th>
+                      <th class="p-3 border border-purple-100 font-extrabold">البعدي</th>
+                      <th class="p-3 border border-purple-100 font-extrabold">التحسن</th>
+                      <th class="p-3 border border-purple-100 font-extrabold">الشهادة</th>
+                      <th class="p-3 border border-purple-100 font-extrabold">التاريخ والوقت</th>
+                      <th class="p-3 border border-purple-100 font-extrabold">إدارة</th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-medium text-slate-800">
+                    ${rows.map((p, i) => {
+                      if (editingParticipantId === p.id) {
+                        return `
+                          <tr class="bg-[#E0F2FE]/40">
+                            <td class="p-2.5 border border-slate-200 font-bold ar-num">${toArabicDigits(i + 1)}</td>
+                            <td class="p-2 border border-slate-200">
+                              <input id="editName_${p.id}" type="text" value="${escapeHtml(p.name)}"
+                                class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold" />
+                            </td>
+                            <td class="p-2 border border-slate-200">
+                              <select id="editRole_${p.id}" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-bold">
+                                <option value="معلمة تعليم عام" ${p.role === 'معلمة تعليم عام' ? 'selected' : ''}>معلمة تعليم عام</option>
+                                <option value="معلمة تربية خاصة" ${p.role === 'معلمة تربية خاصة' ? 'selected' : ''}>معلمة تربية خاصة</option>
+                                <option value="قيادة / هيئة إدارية" ${p.role === 'قيادة / هيئة إدارية' ? 'selected' : ''}>قيادة / هيئة إدارية</option>
+                                <option value="هيئة تعليمية / مشاركة" ${p.role === 'هيئة تعليمية / مشاركة' ? 'selected' : ''}>هيئة تعليمية / مشاركة</option>
+                              </select>
+                            </td>
+                            <td class="p-2.5 border border-slate-200 ar-num">${p.prePct !== null && p.prePct !== undefined ? `${toArabicDigits(p.prePct)}٪` : '—'}</td>
+                            <td class="p-2.5 border border-slate-200 ar-num">${p.postPct !== null && p.postPct !== undefined ? `${toArabicDigits(p.postPct)}٪` : '—'}</td>
+                            <td class="p-2.5 border border-slate-200 ar-num">${p.improvementPct !== null && p.improvementPct !== undefined
+                              ? `${p.improvementPct > 0 ? '+' : p.improvementPct < 0 ? '-' : ''}${toArabicDigits(Math.abs(p.improvementPct))}٪`
+                              : '—'}</td>
+                            <td class="p-2.5 border border-slate-200">${p.certIssued ? 'صادرة' : 'قيد المتابعة'}</td>
+                            <td class="p-2.5 border border-slate-200 text-xs ar-num">${escapeHtml(p.updatedAtAr || p.createdAtAr || '')}</td>
+                            <td class="p-2 border border-slate-200 whitespace-nowrap">
+                              <button type="button" data-save-edit="${p.id}" class="px-2.5 py-1 rounded-lg bg-[#DCFCE7] text-[#166534] font-bold text-xs cursor-pointer">حفظ</button>
+                              <button type="button" data-cancel-edit="1" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">إلغاء</button>
+                            </td>
+                          </tr>
+                        `;
+                      }
+
+                      const impText = (p.improvementPct !== null && p.improvementPct !== undefined)
+                        ? `${p.improvementPct > 0 ? '+' : p.improvementPct < 0 ? '-' : ''}${toArabicDigits(Math.abs(p.improvementPct))}٪`
+                        : '—';
+
+                      return `
+                        <tr class="hover:bg-[#F8FAFC]">
+                          <td class="p-3 border border-slate-200 font-bold text-[#5B21B6] ar-num">${toArabicDigits(i + 1)}</td>
+                          <td class="p-3 border border-slate-200 font-bold text-slate-900">
+                            <div>${escapeHtml(p.name)}</div>
+                            <div class="text-xs text-slate-500 font-semibold">${escapeHtml(p.school || 'ابتدائية أسماء بنت الحارث')}</div>
+                          </td>
+                          <td class="p-3 border border-slate-200">${escapeHtml(p.role)}</td>
+                          <td class="p-3 border border-slate-200 ar-num">${p.prePct !== null && p.prePct !== undefined ? `${toArabicDigits(p.prePct)}٪` : '—'}</td>
+                          <td class="p-3 border border-slate-200 ar-num">${p.postPct !== null && p.postPct !== undefined ? `${toArabicDigits(p.postPct)}٪` : '—'}</td>
+                          <td class="p-3 border border-slate-200 font-bold text-[#075985] ar-num">${impText}</td>
+                          <td class="p-3 border border-slate-200">
+                            ${p.certIssued
+                              ? `<span class="px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#166534] text-xs font-extrabold">صادرة</span>`
+                              : `<span class="px-2.5 py-1 rounded-full bg-[#FCE7F3] text-[#9D174D] text-xs font-extrabold">لم تُصدر</span>`}
+                          </td>
+                          <td class="p-3 border border-slate-200 text-xs text-slate-600 ar-num">${escapeHtml(p.updatedAtAr || p.createdAtAr || '')}</td>
+                          <td class="p-3 border border-slate-200 whitespace-nowrap">
+                            <button type="button" data-edit-p="${p.id}" class="px-2.5 py-1 rounded-lg bg-[#E0F2FE] text-[#075985] font-bold text-xs cursor-pointer">تعديل</button>
+                            <button type="button" data-del-p="${p.id}" class="px-2.5 py-1 rounded-lg bg-[#FCE7F3] text-[#9D174D] font-bold text-xs cursor-pointer">حذف</button>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      // =========================================================
+      // ٧. القياس القبلي والقياس البعدي والمقارنة
+      // =========================================================
+      function renderQuizBlock(prefix, items, answersObj, isSubmitted, correctCount, scorePct) {
+        return `
+          <div class="space-y-5">
+            ${items.map((item, idx) => {
+              const chosen = answersObj[item.id] || '';
+              return `
+                <div class="rounded-2xl bg-[#F8FAFC] p-4 sm:p-5 border border-slate-200 space-y-3">
+                  <div class="font-extrabold text-slate-900 text-base sm:text-lg ar-num">
+                    سؤال ${toArabicDigits(idx + 1)}: ${escapeHtml(item.question)}
+                  </div>
+                  <div class="space-y-2">
+                    ${item.options.map((opt) => {
+                      const selected = chosen === opt.id;
+                      const isCorrectOpt = isSubmitted && opt.id === item.correct;
+                      const isWrongChosen = isSubmitted && selected && opt.id !== item.correct;
+                      let boxCls = 'bg-white border-slate-200 hover:bg-[#F3E8FF]/50';
+                      if (isCorrectOpt) boxCls = 'bg-[#DCFCE7] border-emerald-400';
+                      else if (isWrongChosen) boxCls = 'bg-[#FCE7F3] border-pink-400';
+                      else if (selected) boxCls = 'bg-[#E0F2FE] border-sky-400';
+
+                      return `
+                        <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${boxCls}">
+                          <input type="radio" name="${prefix}_q_${item.id}" value="${opt.id}" ${selected ? 'checked' : ''}
+                            data-quiz-prefix="${prefix}" data-quiz-qid="${item.id}" class="mt-1 w-4 h-4 accent-[#5B21B6]" />
+                          <span class="font-semibold text-slate-800">${escapeHtml(opt.text)}</span>
+                        </label>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${isSubmitted ? `
+                    <div class="rounded-xl bg-white p-3 border border-slate-200 text-sm font-bold text-[#075985]">
+                      ${escapeHtml(item.explanation)}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button type="button" id="submit_${prefix}_quiz_btn" class="btn-primary">
+                ${prefix === 'pre' ? 'اعتماد نتيجة القياس القبلي' : 'اعتماد نتيجة القياس البعدي'}
+              </button>
+
+              ${isSubmitted ? `
+                <div class="px-4 py-2.5 rounded-2xl bg-[#DCFCE7] text-[#166534] font-extrabold text-base ar-num">
+                  النتيجة: ${toArabicDigits(correctCount)} من ${toArabicDigits(items.length)} (${toArabicDigits(scorePct)}٪)
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderComparisonCard() {
+        const preText = state.preSubmitted ? `${toArabicDigits(state.preScorePct)}٪` : 'لم يُنجز بعد';
+        const postText = state.postSubmitted ? `${toArabicDigits(state.postScorePct)}٪` : 'لم يُنجز بعد';
+        let impText = '—';
+        if (state.preSubmitted && state.postSubmitted) {
+          const diff = Number(state.postScorePct) - Number(state.preScorePct);
+          const sign = diff > 0 ? '+' : diff < 0 ? '-' : '';
+          impText = `${sign}${toArabicDigits(Math.abs(diff))}٪`;
+        }
+
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-[#E0F2FE] p-4 border border-sky-200 text-center">
+              <div class="text-sm font-bold text-[#075985]">القياس القبلي</div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-1 ar-num">${preText}</div>
+            </div>
+            <div class="rounded-2xl bg-[#DCFCE7] p-4 border border-emerald-200 text-center">
+              <div class="text-sm font-bold text-[#166534]">القياس البعدي</div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-1 ar-num">${postText}</div>
+            </div>
+            <div class="rounded-2xl bg-[#F3E8FF] p-4 border border-purple-200 text-center">
+              <div class="text-sm font-bold text-[#5B21B6]">نسبة التحسن</div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-1 ar-num">${impText}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // =========================================================
+      // ٨. الشهادة الإلكترونية العرضية (Landscape) والشروط الإلزامية
+      // =========================================================
+      function renderCertificateView() {
+        const req = getRequirementsStatus();
+        const unreadNums = req.unread.map((s) => toArabicDigits(s.id)).join('، ');
+
+        const activeName = (certTemplate.participantName || state.regName || '').trim();
+        const activeRole = (certTemplate.role || state.regRole || 'معلمة تعليم عام').trim();
+        const activeSchool = (certTemplate.school || state.regSchool || 'ابتدائية أسماء بنت الحارث').trim();
+        const wordingText = (certTemplate.customWording || '').trim() ||
+          `تشهد إدارة ابتدائية أسماء بنت الحارث وبرنامج دمج التوحد بأن «${activeName || 'المشاركة الكريمة'}» (${activeRole} — ${activeSchool}) قد أتمّت المشاركة الفاعلة في الورشة التدريبية والتوعوية «الدمج حق.. والاختلاف لا يمنع المشاركة» واستوفت متطلبات المسار والقياسين القبلي والبعدي.`;
+
+        const dateDisplay = certTemplate.issuedDateAr || formatArabicDate(new Date());
+        const canPrintOrDownload = req.canIssueCert && Boolean(certTemplate.issuedNow && activeName);
+
+        return `
+          <div class="space-y-6">
+            <!-- قائمة التحقق من الشروط الإلزامية -->
+            <div class="no-print rounded-2xl bg-[#F8FAFC] p-5 border border-slate-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-extrabold text-slate-900 text-lg">الشروط الإلزامية لاستخراج وطباعة وحفظ الشهادة</h3>
+                <span class="px-3 py-1 rounded-full text-sm font-extrabold ${req.canIssueCert ? 'bg-[#DCFCE7] text-[#166534]' : 'bg-[#FCE7F3] text-[#9D174D]'}">
+                  ${req.canIssueCert ? 'جميع الشروط مستوفاة' : 'بانتظار استكمال الشروط'}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm font-bold">
+                <div class="p-3 rounded-xl border ${req.regOk ? 'bg-[#DCFCE7] text-[#166534] border-emerald-200' : 'bg-[#FCE7F3] text-[#9D174D] border-pink-200'}">
+                  ${req.regOk ? '✓' : '✕'} ١. تسجيل البيانات والإقرار
+                </div>
+                <div class="p-3 rounded-xl border ${req.preOk ? 'bg-[#DCFCE7] text-[#166534] border-emerald-200' : 'bg-[#FCE7F3] text-[#9D174D] border-pink-200'}">
+                  ${req.preOk ? '✓' : '✕'} ٢. إتمام القياس القبلي
+                </div>
+                <div class="p-3 rounded-xl border ${req.allSlidesRead ? 'bg-[#DCFCE7] text-[#166534] border-emerald-200' : 'bg-[#FCE7F3] text-[#9D174D] border-pink-200'}">
+                  ${req.allSlidesRead ? '✓' : '✕'} ٣. قراءة جميع الشرائح (١٠٠٪)
+                </div>
+                <div class="p-3 rounded-xl border ${req.postOk ? 'bg-[#DCFCE7] text-[#166534] border-emerald-200' : 'bg-[#FCE7F3] text-[#9D174D] border-pink-200'}">
+                  ${req.postOk ? '✓' : '✕'} ٤. إتمام القياس البعدي
+                </div>
+              </div>
+
+              ${!req.allSlidesRead ? `
+                <div class="rounded-xl bg-[#FCE7F3] p-3.5 border border-pink-200 flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-[#9D174D]">
+                  <span class="ar-num">الشرائح غير المقروءة: ${escapeHtml(unreadNums)}</span>
+                  <button type="button" id="jumpFirstUnreadBtn" class="px-3 py-1.5 rounded-lg bg-white text-[#9D174D] border border-pink-300 font-extrabold cursor-pointer">
+                    الانتقال لأول شريحة غير مقروءة
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- نموذج بيانات الشهادة والتخصيص وحفظ الشكل -->
+            <div class="no-print rounded-2xl bg-white p-5 border border-slate-200 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-extrabold text-[#5B21B6] text-lg">بيانات الشهادة وتخصيص الشكل (يُحفظ تلقائيًا)</h3>
+                <button type="button" id="resetCertTemplateBtn" class="btn-secondary text-xs">
+                  استعادة الشكل الافتراضي
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="certNameInput" class="block font-bold text-slate-800 mb-1">اسم المشاركة في الشهادة *</label>
+                  <input id="certNameInput" type="text" value="${escapeHtml(certTemplate.participantName)}"
+                    placeholder="اكتبي اسم المشاركة كما سيظهر في الشهادة"
+                    class="w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-2 font-semibold focus:outline-none focus:border-[#5B21B6]" />
+                </div>
+                <div>
+                  <label for="certRoleInput" class="block font-bold text-slate-800 mb-1">الصفة المهنية</label>
+                  <input id="certRoleInput" type="text" value="${escapeHtml(certTemplate.role)}"
+                    class="w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-2 font-semibold focus:outline-none focus:border-[#5B21B6]" />
+                </div>
+                <div>
+                  <label for="certPrincipalInput" class="block font-bold text-slate-800 mb-1">اسم مديرة المدرسة</label>
+                  <input id="certPrincipalInput" type="text" value="${escapeHtml(certTemplate.principalName)}"
+                    class="w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-2 font-semibold focus:outline-none focus:border-[#5B21B6]" />
+                </div>
+                <div>
+                  <label for="certImplementersInput" class="block font-bold text-slate-800 mb-1">أسماء المعلمات المنفذات</label>
+                  <input id="certImplementersInput" type="text" value="${escapeHtml(certTemplate.implementers)}"
+                    class="w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-2 font-semibold focus:outline-none focus:border-[#5B21B6]" />
+                </div>
+                <div class="md:col-span-2">
+                  <label for="certWordingInput" class="block font-bold text-slate-800 mb-1">صيغة نصية مخصصة للشهادة (اختياري)</label>
+                  <textarea id="certWordingInput" rows="2" placeholder="اتركيه فارغًا لاستخدام الصيغة المعتمدة تلقائيًا..."
+                    class="w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-2 font-semibold focus:outline-none focus:border-[#5B21B6]">${escapeHtml(certTemplate.customWording)}</textarea>
+                </div>
+                <div class="md:col-span-2">
+                  <label for="certBgFileInput" class="block font-bold text-slate-800 mb-1">رفع صورة خلفية مخصصة للشهادة (يُحفظ تلقائيًا)</label>
+                  <input id="certBgFileInput" type="file" accept="image/*"
+                    class="w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-3 py-2 text-sm font-semibold" />
+                  <p class="text-xs text-slate-500 font-semibold mt-1">الخلفية الحالية: ${escapeHtml(certTemplate.customBgName || 'الخلفية العرضية الافتراضية')}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="button" id="issueCertBtn" class="btn-primary" ${req.canIssueCert ? '' : 'disabled'}>
+                  إصدار الشهادة العرضية
+                </button>
+                <button type="button" id="printCertBtn" class="btn-green" ${canPrintOrDownload ? '' : 'disabled'}>
+                  طباعة / حفظ PDF (عرضي)
+                </button>
+                <button type="button" id="downloadPngBtn" class="btn-secondary" ${canPrintOrDownload ? '' : 'disabled'}>
+                  حفظ كصورة PNG عرضية
+                </button>
+              </div>
+            </div>
+
+            <!-- منطقة الشهادة العرضية للعرض والطباعة -->
+            <div id="printCertificateZone">
+              <div id="certificateCard" class="certificate-landscape" style="background-image: url('${certTemplate.customBgDataUrl || DEFAULT_CERT_BG}');">
+                <div class="certificate-overlay">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-200 pb-3">
+                    <div>
+                      <div class="text-xs sm:text-sm font-extrabold text-[#5B21B6]">ابتدائية أسماء بنت الحارث — برنامج دمج التوحد</div>
+                      <div class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">شهادة شكر وإتمام ورشة تدريبية</div>
+                    </div>
+                    <div class="px-3.5 py-1.5 rounded-xl bg-[#F3E8FF] text-[#5B21B6] font-extrabold text-xs sm:text-sm ar-num">
+                      التاريخ: ${escapeHtml(dateDisplay)}
+                    </div>
+                  </div>
+
+                  <div class="my-4 text-center space-y-2.5">
+                    <div class="text-sm sm:text-base font-bold text-slate-600">تُمنح هذه الشهادة إلى:</div>
+                    <div class="text-2xl sm:text-4xl font-extrabold text-[#5B21B6] py-1">
+                      ${escapeHtml(activeName || 'اسم المشاركة')}
+                    </div>
+                    <p class="text-base sm:text-lg font-bold text-slate-800 max-w-3xl mx-auto leading-relaxed">
+                      ${escapeHtml(wordingText)}
+                    </p>
+                    ${state.preSubmitted && state.postSubmitted ? `
+                      <div class="inline-block px-4 py-1.5 rounded-full bg-[#DCFCE7] text-[#166534] font-extrabold text-xs sm:text-sm ar-num">
+                        القياس القبلي: ${toArabicDigits(state.preScorePct)}٪ | القياس البعدي: ${toArabicDigits(state.postScorePct)}٪
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-purple-200 text-center">
+                    <div class="rounded-xl bg-white/85 p-2.5 border border-slate-200">
+                      <div class="text-xs font-bold text-slate-500">مديرة المدرسة</div>
+                      <div class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${escapeHtml(certTemplate.principalName || 'أحلام سحاقي')}</div>
+                    </div>
+                    <div class="rounded-xl bg-white/85 p-2.5 border border-slate-200">
+                      <div class="text-xs font-bold text-slate-500">المعلمات المنفذات</div>
+                      <div class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${escapeHtml(certTemplate.implementers || 'زهراء شاجري، سلوى غابي')}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // حفظ الشهادة كصورة PNG عرضية باستخدام Canvas
+      function exportCertificateAsPng() {
+        const req = getRequirementsStatus();
+        const name = (certTemplate.participantName || state.regName || '').trim();
+        if (!req.canIssueCert || !certTemplate.issuedNow || !name) {
+          showToast('يرجى استيفاء الشروط وإصدار الشهادة أولًا قبل حفظها كصورة PNG.', 'warn');
+          return;
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 1400;
+        canvas.height = 990;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const drawContent = (bgImg) => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          if (bgImg) {
+            ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
+          } else {
+            ctx.fillStyle = '#F8FAFC';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
+
+          // إطار وبطاقة بيضاء شفافة
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.strokeStyle = '#5B21B6';
+          ctx.lineWidth = 10;
+          ctx.fillRect(65, 65, 1270, 860);
+          ctx.strokeRect(65, 65, 1270, 860);
+
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+
+          ctx.fillStyle = '#5B21B6';
+          ctx.font = 'bold 28px sans-serif';
+          ctx.fillText('ابتدائية أسماء بنت الحارث — برنامج دمج التوحد', 700, 150);
+
+          ctx.fillStyle = '#0F172A';
+          ctx.font = 'bold 48px sans-serif';
+          ctx.fillText('شهادة شكر وإتمام ورشة تدريبية', 700, 220);
+
+          ctx.fillStyle = '#475569';
+          ctx.font = 'bold 26px sans-serif';
+          ctx.fillText('تُمنح هذه الشهادة بكل تقدير إلى:', 700, 305);
+
+          ctx.fillStyle = '#5B21B6';
+          ctx.font = 'bold 54px sans-serif';
+          ctx.fillText(name, 700, 385);
+
+          const role = (certTemplate.role || state.regRole || 'معلمة تعليم عام').trim();
+          const school = (certTemplate.school || state.regSchool || 'ابتدائية أسماء بنت الحارث').trim();
+          const wording = (certTemplate.customWording || '').trim() ||
+            `مشاركة فاعلة في الورشة التدريبية والتوعوية «الدمج حق.. والاختلاف لا يمنع المشاركة» (${role} — ${school})`;
+
+          ctx.fillStyle = '#1E293B';
+          ctx.font = 'bold 28px sans-serif';
+          ctx.fillText(wording.slice(0, 95), 700, 470);
+          if (wording.length > 95) {
+            ctx.fillText(wording.slice(95, 190), 700, 515);
+          }
+
+          const dateStr = certTemplate.issuedDateAr || formatArabicDate(new Date());
+          ctx.fillStyle = '#166534';
+          ctx.font = 'bold 24px sans-serif';
+          ctx.fillText(`التاريخ: ${dateStr}`, 700, 600);
+
+          ctx.fillStyle = '#0F172A';
+          ctx.font = 'bold 26px sans-serif';
+          ctx.fillText(`مديرة المدرسة: ${certTemplate.principalName || 'أحلام سحاقي'}`, 380, 770);
+          ctx.fillText(`المعلمات المنفذات: ${certTemplate.implementers || 'زهراء شاجري، سلوى غابي'}`, 1000, 770);
+
+          try {
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = `شهادة_${name.replace(/\s+/g, '_')}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('تم حفظ الشهادة كصورة PNG عرضية بنجاح.', 'success');
+          } catch (e) {
+            showToast('تعذر حفظ الصورة تلقائيًا؛ يمكنك استخدام خيار الطباعة / حفظ PDF.', 'warn');
+          }
+        };
+
+        const src = certTemplate.customBgDataUrl || DEFAULT_CERT_BG;
+        const img = new Image();
+        img.onload = () => drawContent(img);
+        img.onerror = () => drawContent(null);
+        img.src = src;
+      }
+
+      // =========================================================
+      // ٩. رسم الواجهة وربط الأحداث
+      // =========================================================
+      function renderHeaderAndProgress() {
+        const currentSlide = SLIDES[state.slideIndex] || SLIDES[0];
+        const total = SLIDES.length;
+        const readCount = (state.readSlides || []).length;
+        const readPct = Math.round((readCount / total) * 100);
+        const barPct = Math.max(3, Math.round(((state.slideIndex + 1) / total) * 100));
+        const req = getRequirementsStatus();
+
+        const counterEl = document.getElementById('slideCounterBadge');
+        const readTextEl = document.getElementById('readProgressText');
+        const reqTextEl = document.getElementById('requirementsSummaryText');
+        const barEl = document.getElementById('progressBarFill');
+        const notesBtnText = document.getElementById('notesBtnText');
+        const notesBox = document.getElementById('trainerNotesBox');
+        const notesContent = document.getElementById('trainerNotesContent');
+        const prevBtn = document.getElementById('prevSlideBtn');
+        const nextBtn = document.getElementById('nextSlideBtn');
+
+        if (counterEl) {
+          counterEl.textContent = `شريحة ${toArabicDigits(state.slideIndex + 1)} من ${toArabicDigits(total)}`;
+        }
+        if (readTextEl) {
+          readTextEl.textContent = `نسبة قراءة الشرائح: ${toArabicDigits(readPct)}٪ (${toArabicDigits(readCount)} من ${toArabicDigits(total)})`;
+        }
+        if (reqTextEl) {
+          reqTextEl.textContent = req.canIssueCert
+            ? 'الشروط الإلزامية: مكتملة (جاهزة للشهادة)'
+            : 'الشروط الإلزامية: قيد الاستكمال';
+        }
+        if (barEl) {
+          barEl.style.width = `${barPct}%`;
+        }
+        if (notesBtnText) {
+          notesBtnText.textContent = state.showNotes ? 'إخفاء ملاحظات المدربة' : 'إظهار ملاحظات المدربة';
+        }
+        if (notesBox && notesContent) {
+          if (state.showNotes) {
+            notesBox.classList.remove('hidden');
+            notesContent.textContent = currentSlide.notes || '';
+          } else {
+            notesBox.classList.add('hidden');
+          }
+        }
+        if (prevBtn) prevBtn.disabled = state.slideIndex <= 0;
+        if (nextBtn) nextBtn.disabled = state.slideIndex >= SLIDES.length - 1;
+      }
+
+      function renderQuickMap() {
+        const grid = document.getElementById('quickMapGrid');
+        if (!grid) return;
+        const readSet = new Set(state.readSlides || []);
+
+        grid.innerHTML = SLIDES.map((s, idx) => {
+          const isCurrent = idx === state.slideIndex;
+          const isRead = readSet.has(s.id);
+          const cls = isCurrent
+            ? 'bg-[#5B21B6] text-white border-[#5B21B6]'
+            : isRead
+              ? 'bg-[#DCFCE7] text-[#166534] border-emerald-200 hover:bg-[#BBF7D0]'
+              : 'bg-white text-slate-800 border-slate-200 hover:bg-[#F3E8FF]';
+
+          return `
+            <button type="button" data-map-index="${idx}"
+              class="p-2.5 rounded-xl border text-right font-bold text-xs sm:text-sm cursor-pointer transition ${cls} ar-num">
+              <div>شريحة ${toArabicDigits(idx + 1)}</div>
+              <div class="truncate text-[11px] opacity-85">${isRead ? '✓ مقروءة' : 'غير مقروءة'}</div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-map-index]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetIdx = Number(btn.getAttribute('data-map-index'));
+            goToSlide(targetIdx);
+            const panel = document.getElementById('quickMapPanel');
+            if (panel) panel.classList.add('hidden');
+          });
+        });
+      }
+
+      function renderCurrentSlide() {
+        const viewport = document.getElementById('slideViewport');
+        if (!viewport) return;
+
+        const slide = SLIDES[state.slideIndex] || SLIDES[0];
+        markSlideAsRead(slide.id);
+        persistAll();
+
+        let badgeCls = 'bg-[#F3E8FF] text-[#5B21B6]';
+        if (slide.badgeColor === 'pink') badgeCls = 'bg-[#FCE7F3] text-[#9D174D]';
+        else if (slide.badgeColor === 'green') badgeCls = 'bg-[#DCFCE7] text-[#166534]';
+        else if (slide.badgeColor === 'blue') badgeCls = 'bg-[#E0F2FE] text-[#075985]';
+
+        viewport.innerHTML = `
+          <div class="space-y-5">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold mb-2 ${badgeCls}">
+                ${escapeHtml(slide.badgeText)}
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+                ${escapeHtml(slide.title)}
+              </h2>
+              <p class="text-base sm:text-lg text-slate-600 font-semibold mt-1">
+                ${escapeHtml(slide.subtitle)}
+              </p>
+            </div>
+            <div id="slideBodyContent">
+              ${slide.render()}
+            </div>
+          </div>
+        `;
+
+        renderHeaderAndProgress();
+        renderQuickMap();
+        bindSlideDynamicEvents();
+      }
+
+      function goToSlide(index) {
+        const clamped = Math.max(0, Math.min(SLIDES.length - 1, Number(index)));
+        state.slideIndex = clamped;
+        renderCurrentSlide();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function bindSlideDynamicEvents() {
+        const viewport = document.getElementById('slideViewport');
+        if (!viewport) return;
+
+        // ١. أزرار الأنشطة التفاعلية الفورية
+        viewport.querySelectorAll('[data-activity-choice]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const actId = btn.getAttribute('data-activity-choice');
+            const isCorrect = btn.getAttribute('data-correct') === 'true';
+            state.activityAnswers[actId] = isCorrect;
+            persistAll();
+
+            const fb = document.getElementById(`feedback_${actId}`);
+            if (fb) {
+              fb.classList.remove('hidden');
+              if (isCorrect) {
+                fb.className = 'rounded-2xl p-4 font-bold bg-[#DCFCE7] text-[#166534] border border-emerald-200';
+                fb.textContent = 'أحسنتِ! اختيار تربوي داعم يراعي وضوح الرسالة وسلامة الطالبة ومشاركتها.';
+              } else {
+                fb.className = 'rounded-2xl p-4 font-bold bg-[#FCE7F3] text-[#9D174D] border border-pink-200';
+                fb.textContent = 'راجعي الصياغة؛ نبحث عن استجابة هادئة وواضحة تصون كرامة الطالبة وتدعم مشاركتها.';
+              }
+            }
+          });
+        });
+
+        // ٢. أحداث التسجيل
+        const saveRegBtn = document.getElementById('saveRegBtn');
+        if (saveRegBtn) {
+          saveRegBtn.addEventListener('click', () => {
+            const nameVal = (document.getElementById('regNameInput')?.value || '').trim();
+            const roleVal = document.getElementById('regRoleSelect')?.value || 'معلمة تعليم عام';
+            const schoolVal = (document.getElementById('regSchoolInput')?.value || '').trim() || 'ابتدائية أسماء بنت الحارث';
+            const agreedVal = Boolean(document.getElementById('regAgreeCheckbox')?.checked);
+
+            if (nameVal.length < 2) {
+              showToast('يرجى كتابة الاسم الكامل للمشاركة أولًا.', 'warn');
+              return;
+            }
+            if (!agreedVal) {
+              showToast('يرجى الموافقة على إقرار المشاركة وصون الحقوق والخصوصية.', 'warn');
+              return;
+            }
+
+            state.regName = nameVal;
+            state.regRole = roleVal;
+            state.regSchool = schoolVal;
+            state.regAgreed = true;
+            state.regSubmitted = true;
+
+            if (!certTemplate.participantName) certTemplate.participantName = nameVal;
+            certTemplate.role = roleVal;
+            certTemplate.school = schoolVal;
+
+            recordParticipant('تسجيل المشاركة');
+            persistAll();
+            renderCurrentSlide();
+            showToast('تم حفظ تسجيلك وإضافة اسمك إلى سجل المشاركات بنجاح.', 'success');
+          });
+        }
+
+        // ٣. أحداث القياس القبلي والبعدي
+        viewport.querySelectorAll('[data-quiz-prefix]').forEach((radio) => {
+          radio.addEventListener('change', () => {
+            const prefix = radio.getAttribute('data-quiz-prefix');
+            const qid = radio.getAttribute('data-quiz-qid');
+            if (prefix === 'pre') {
+              state.preAnswers[qid] = radio.value;
+            } else if (prefix === 'post') {
+              state.postAnswers[qid] = radio.value;
+            }
+            persistAll();
+          });
+        });
+
+        const submitPreBtn = document.getElementById('submit_pre_quiz_btn');
+        if (submitPreBtn) {
+          submitPreBtn.addEventListener('click', () => {
+            const missing = PRE_QUIZ.some((q) => !state.preAnswers[q.id]);
+            if (missing) {
+              showToast('يرجى اختيار إجابة لكل سؤال من أسئلة القياس القبلي.', 'warn');
+              return;
+            }
+            let correct = 0;
+            PRE_QUIZ.forEach((q) => {
+              if (state.preAnswers[q.id] === q.correct) correct++;
+            });
+            state.preSubmitted = true;
+            state.preCorrectCount = correct;
+            state.preScorePct = Math.round((correct / PRE_QUIZ.length) * 100);
+            recordParticipant('القياس القبلي');
+            persistAll();
+            renderCurrentSlide();
+            showToast(`تم اعتماد القياس القبلي: ${toArabicDigits(correct)} من ${toArabicDigits(PRE_QUIZ.length)} (${toArabicDigits(state.preScorePct)}٪).`, 'success');
+          });
+        }
+
+        const submitPostBtn = document.getElementById('submit_post_quiz_btn');
+        if (submitPostBtn) {
+          submitPostBtn.addEventListener('click', () => {
+            const missing = POST_QUIZ.some((q) => !state.postAnswers[q.id]);
+            if (missing) {
+              showToast('يرجى اختيار إجابة لكل سؤال من أسئلة القياس البعدي.', 'warn');
+              return;
+            }
+            let correct = 0;
+            POST_QUIZ.forEach((q) => {
+              if (state.postAnswers[q.id] === q.correct) correct++;
+            });
+            state.postSubmitted = true;
+            state.postCorrectCount = correct;
+            state.postScorePct = Math.round((correct / POST_QUIZ.length) * 100);
+            if (!certTemplate.participantName && state.regName) {
+              certTemplate.participantName = state.regName;
+            }
+            recordParticipant('القياس البعدي');
+            persistAll();
+            renderCurrentSlide();
+            showToast(`تم اعتماد القياس البعدي: ${toArabicDigits(correct)} من ${toArabicDigits(POST_QUIZ.length)} (${toArabicDigits(state.postScorePct)}٪).`, 'success');
+          });
+        }
+
+        // ٤. أحداث تقييم الورشة
+        viewport.querySelectorAll('[data-eval-rating]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.evalRating = Number(btn.getAttribute('data-eval-rating')) || 5;
+            persistAll();
+            renderCurrentSlide();
+          });
+        });
+
+        const saveEvalBtn = document.getElementById('saveEvalBtn');
+        if (saveEvalBtn) {
+          saveEvalBtn.addEventListener('click', () => {
+            state.evalFeedback = (document.getElementById('evalFeedbackInput')?.value || '').trim();
+            state.evalSubmitted = true;
+            recordParticipant('تقييم الورشة');
+            persistAll();
+            renderCurrentSlide();
+            showToast('تم حفظ تقييمك للورشة بنجاح، شكرًا لملاحظاتك.', 'success');
+          });
+        }
+
+        // ٥. أحداث سجل المشاركات
+        const manualSaveBtn = document.getElementById('manualSaveParticipantBtn');
+        if (manualSaveBtn) {
+          manualSaveBtn.addEventListener('click', () => {
+            const saved = recordParticipant('حفظ يدوي');
+            if (!saved) {
+              showToast('يرجى إدخال اسم المشاركة أولًا لحفظه في السجل.', 'warn');
+              return;
+            }
+            renderCurrentSlide();
+            showToast(`تم حفظ «${saved.name}» في سجل المشاركات الدائم.`, 'success');
+          });
+        }
+
+        const exportCsvBtn = document.getElementById('exportCsvBtn');
+        if (exportCsvBtn) exportCsvBtn.addEventListener('click', exportRegistryCsv);
+
+        const printRegBtn = document.getElementById('printRegistryBtn');
+        if (printRegBtn) printRegBtn.addEventListener('click', () => window.print());
+
+        const searchInput = document.getElementById('registrySearchInput');
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            registrySearch = e.target.value || '';
+            renderCurrentSlide();
+            const refoc = document.getElementById('registrySearchInput');
+            if (refoc) {
+              refoc.focus();
+              refoc.setSelectionRange(refoc.value.length, refoc.value.length);
+            }
+          });
+        }
+
+        const roleFilter = document.getElementById('registryRoleFilter');
+        if (roleFilter) {
+          roleFilter.addEventListener('change', (e) => {
+            registryRoleFilter = e.target.value || 'ALL';
+            renderCurrentSlide();
+          });
+        }
+
+        const sortSelect = document.getElementById('registrySortSelect');
+        if (sortSelect) {
+          sortSelect.addEventListener('change', (e) => {
+            registrySortBy = e.target.value || 'newest';
+            renderCurrentSlide();
+          });
+        }
+
+        viewport.querySelectorAll('[data-edit-p]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            editingParticipantId = btn.getAttribute('data-edit-p');
+            renderCurrentSlide();
+          });
+        });
+
+        viewport.querySelectorAll('[data-save-edit]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-save-edit');
+            const newName = (document.getElementById(`editName_${id}`)?.value || '').trim();
+            const newRole = document.getElementById(`editRole_${id}`)?.value || 'معلمة تعليم عام';
+            if (newName.length < 2) {
+              showToast('يرجى كتابة اسم صحيح.', 'warn');
+              return;
+            }
+            const idx = participantsRegistry.findIndex((x) => x.id === id);
+            if (idx !== -1) {
+              participantsRegistry[idx] = {
+                ...participantsRegistry[idx],
+                name: newName,
+                role: newRole,
+                updatedAtAr: formatArabicDateTime(new Date())
+              };
+              editingParticipantId = null;
+              persistAll();
+              renderCurrentSlide();
+              showToast('تم تحديث بيانات المشاركة في السجل.', 'success');
+            }
+          });
+        });
+
+        viewport.querySelectorAll('[data-cancel-edit]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            editingParticipantId = null;
+            renderCurrentSlide();
+          });
+        });
+
+        viewport.querySelectorAll('[data-del-p]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-p');
+            participantsRegistry = participantsRegistry.filter((x) => x.id !== id);
+            if (editingParticipantId === id) editingParticipantId = null;
+            persistAll();
+            renderCurrentSlide();
+            showToast('تم حذف السجل من القائمة.', 'info');
+          });
+        });
+
+        // ٦. أحداث الشهادة الإلكترونية العرضية والحفظ التلقائي
+        const jumpUnreadBtn = document.getElementById('jumpFirstUnreadBtn');
+        if (jumpUnreadBtn) {
+          jumpUnreadBtn.addEventListener('click', () => {
+            const unread = getUnreadSlides();
+            if (unread.length > 0) {
+              const idx = SLIDES.findIndex((s) => s.id === unread[0].id);
+              if (idx !== -1) goToSlide(idx);
+            }
+          });
+        }
+
+        const bindCertField = (elId, prop) => {
+          const el = document.getElementById(elId);
+          if (!el) return;
+          el.addEventListener('input', (e) => {
+            certTemplate[prop] = e.target.value;
+            persistAll();
+            const card = document.getElementById('certificateCard');
+            if (card) renderCurrentSlide();
+          });
+        };
+
+        const certNameEl = document.getElementById('certNameInput');
+        if (certNameEl) {
+          certNameEl.addEventListener('change', (e) => {
+            certTemplate.participantName = e.target.value;
+            persistAll();
+            renderCurrentSlide();
+          });
+        }
+        bindCertField('certRoleInput', 'role');
+        bindCertField('certPrincipalInput', 'principalName');
+        bindCertField('certImplementersInput', 'implementers');
+
+        const wordingEl = document.getElementById('certWordingInput');
+        if (wordingEl) {
+          wordingEl.addEventListener('change', (e) => {
+            certTemplate.customWording = e.target.value;
+            persistAll();
+            renderCurrentSlide();
+          });
+        }
+
+        const bgFileEl = document.getElementById('certBgFileInput');
+        if (bgFileEl) {
+          bgFileEl.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              certTemplate.customBgDataUrl = reader.result;
+              certTemplate.customBgName = file.name;
+              persistAll();
+              renderCurrentSlide();
+              showToast('تم رفع وحفظ صورة الخلفية المخصصة للشهادة تلقائيًا.', 'success');
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        const resetTplBtn = document.getElementById('resetCertTemplateBtn');
+        if (resetTplBtn) {
+          resetTplBtn.addEventListener('click', () => {
+            const keepName = certTemplate.participantName;
+            certTemplate = getDefaultTemplate();
+            certTemplate.participantName = keepName;
+            persistAll();
+            renderCurrentSlide();
+            showToast('تمت استعادة الشكل الافتراضي العرضي وحفظه تلقائيًا.', 'info');
+          });
+        }
+
+        const issueCertBtn = document.getElementById('issueCertBtn');
+        if (issueCertBtn) {
+          issueCertBtn.addEventListener('click', () => {
+            const req = getRequirementsStatus();
+            if (!req.canIssueCert) {
+              showToast('يرجى استكمال التسجيل والقياس القبلي وقراءة جميع الشرائح (١٠٠٪) والقياس البعدي أولًا.', 'warn');
+              return;
+            }
+            const nameVal = (document.getElementById('certNameInput')?.value || certTemplate.participantName || state.regName || '').trim();
+            if (nameVal.length < 2) {
+              showToast('يرجى إدخال اسم المشاركة في الشهادة.', 'warn');
+              return;
+            }
+            certTemplate.participantName = nameVal;
+            certTemplate.issuedDateAr = formatArabicDate(new Date());
+            certTemplate.issuedNow = true;
+            recordParticipant('إصدار الشهادة');
+            persistAll();
+            renderCurrentSlide();
+            showToast('تم إصدار الشهادة العرضية وحفظ اسمك في السجل تلقائيًا.', 'success');
+          });
+        }
+
+        const printCertBtn = document.getElementById('printCertBtn');
+        if (printCertBtn) {
+          printCertBtn.addEventListener('click', () => {
+            const req = getRequirementsStatus();
+            if (!req.canIssueCert || !certTemplate.issuedNow) {
+              showToast('يرجى إصدار الشهادة بعد استيفاء الشروط أولًا.', 'warn');
+              return;
+            }
+            window.print();
+          });
+        }
+
+        const downloadPngBtn = document.getElementById('downloadPngBtn');
+        if (downloadPngBtn) {
+          downloadPngBtn.addEventListener('click', exportCertificateAsPng);
+        }
+      }
+
+      // =========================================================
+      // ١٠. ربط أزرار الشريط العلوي والتنقل السفلي والتهيئة الفورية
+      // =========================================================
+      function bindGlobalControls() {
+        const prevBtn = document.getElementById('prevSlideBtn');
+        const nextBtn = document.getElementById('nextSlideBtn');
+        const notesBtn = document.getElementById('toggleNotesBtn');
+        const quickMapBtn = document.getElementById('quickMapBtn');
+        const closeQuickMapBtn = document.getElementById('closeQuickMapBtn');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const toastCloseBtn = document.getElementById('toastCloseBtn');
+
+        if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(state.slideIndex - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(state.slideIndex + 1));
+
+        if (notesBtn) {
+          notesBtn.addEventListener('click', () => {
+            state.showNotes = !state.showNotes;
+            persistAll();
+            renderHeaderAndProgress();
+          });
+        }
+
+        if (quickMapBtn) {
+          quickMapBtn.addEventListener('click', () => {
+            const panel = document.getElementById('quickMapPanel');
+            if (panel) panel.classList.toggle('hidden');
+          });
+        }
+
+        if (closeQuickMapBtn) {
+          closeQuickMapBtn.addEventListener('click', () => {
+            const panel = document.getElementById('quickMapPanel');
+            if (panel) panel.classList.add('hidden');
+          });
+        }
+
+        if (fullscreenBtn) {
+          fullscreenBtn.addEventListener('click', () => {
+            try {
+              if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen?.();
+              } else {
+                document.exitFullscreen?.();
+              }
+            } catch (e) {
+              showToast('يمكن تفعيل ملء الشاشة مباشرة من إعدادات المتصفح.', 'info');
+            }
+          });
+        }
+
+        if (toastCloseBtn) {
+          toastCloseBtn.addEventListener('click', () => {
+            const banner = document.getElementById('toastBanner');
+            if (banner) banner.classList.add('hidden');
+          });
+        }
+
+        const goRegBtn = document.getElementById('goRegBtn');
+        const goPreBtn = document.getElementById('goPreBtn');
+        const goPostBtn = document.getElementById('goPostBtn');
+        const goRegistryBtn = document.getElementById('goRegistryBtn');
+        const goCertBtn = document.getElementById('goCertBtn');
+
+        if (goRegBtn) goRegBtn.addEventListener('click', () => goToSlide(21));
+        if (goPreBtn) goPreBtn.addEventListener('click', () => goToSlide(22));
+        if (goPostBtn) goPostBtn.addEventListener('click', () => goToSlide(23));
+        if (goRegistryBtn) goRegistryBtn.addEventListener('click', () => goToSlide(26));
+        if (goCertBtn) goCertBtn.addEventListener('click', () => goToSlide(27));
+      }
+
+      // تشغيل فوري ومضمون منذ لحظة تحميل الملف
+      bindGlobalControls();
+      renderCurrentSlide();
+    })();
+  </script>
+</body>
+</html>
