@@ -1861,87 +1861,7 @@
 
       // حفظ الشهادة كصورة PNG عرضية باستخدام Canvas
       function exportCertificateAsPng() {
-        const req = getRequirementsStatus();
-        const name = (certTemplate.participantName || state.regName || '').trim();
-        if (!req.canIssueCert || !certTemplate.issuedNow || !name) {
-          showToast('يرجى استيفاء الشروط وإصدار الشهادة أولًا قبل حفظها كصورة PNG.', 'warn');
-          return;
-        }
-
-        const canvas = document.createElement('canvas');
-        canvas.width = 1400;
-        canvas.height = 990;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        const drawContent = (bgImg) => {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          if (bgImg) {
-            ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
-          } else {
-            ctx.fillStyle = '#F8FAFC';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-          }
-
-          // إطار وبطاقة بيضاء شفافة
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-          ctx.strokeStyle = '#5B21B6';
-          ctx.lineWidth = 10;
-          ctx.fillRect(65, 65, 1270, 860);
-          ctx.strokeRect(65, 65, 1270, 860);
-
-          ctx.direction = 'rtl';
-          ctx.textAlign = 'center';
-
-          ctx.fillStyle = '#5B21B6';
-          ctx.font = 'bold 28px sans-serif';
-          ctx.fillText('ابتدائية أسماء بنت الحارث — برنامج دمج التوحد', 700, 150);
-
-          ctx.fillStyle = '#0F172A';
-          ctx.font = 'bold 48px sans-serif';
-          ctx.fillText('شهادة شكر وإتمام ورشة تدريبية', 700, 220);
-
-          ctx.fillStyle = '#475569';
-          ctx.font = 'bold 26px sans-serif';
-          ctx.fillText('تُمنح هذه الشهادة بكل تقدير إلى:', 700, 305);
-
-          ctx.fillStyle = '#5B21B6';
-          ctx.font = 'bold 54px sans-serif';
-          ctx.fillText(name, 700, 385);
-
-          const role = (certTemplate.role || state.regRole || 'معلمة تعليم عام').trim();
-          const school = (certTemplate.school || state.regSchool || 'ابتدائية أسماء بنت الحارث').trim();
-          const wording = (certTemplate.customWording || '').trim() ||
-            `مشاركة فاعلة في الورشة التدريبية والتوعوية «الدمج حق.. والاختلاف لا يمنع المشاركة» (${role} — ${school})`;
-
-          ctx.fillStyle = '#1E293B';
-          ctx.font = 'bold 28px sans-serif';
-          ctx.fillText(wording.slice(0, 95), 700, 470);
-          if (wording.length > 95) {
-            ctx.fillText(wording.slice(95, 190), 700, 515);
-          }
-
-          const dateStr = certTemplate.issuedDateAr || formatArabicDate(new Date());
-          ctx.fillStyle = '#166534';
-          ctx.font = 'bold 24px sans-serif';
-          ctx.fillText(`التاريخ: ${dateStr}`, 700, 600);
-
-          ctx.fillStyle = '#0F172A';
-          ctx.font = 'bold 26px sans-serif';
-          ctx.fillText(`مديرة المدرسة: ${certTemplate.principalName || 'أحلام سحاقي'}`, 380, 770);
-          ctx.fillText(`المعلمات المنفذات: ${certTemplate.implementers || 'زهراء شاجري، سلوى غابي'}`, 1000, 770);
-
-          try {
-            const dataUrl = canvas.toDataURL('image/png');
-            const link = document.createElement('a');
-            link.href = dataUrl;
-            link.download = `شهادة_${name.replace(/\s+/g, '_')}.png`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast('تم حفظ الشهادة كصورة PNG عرضية بنجاح.', 'success');
-          } catch (e) {
-            showToast('تعذر حفظ الصورة تلقائيًا؛ يمكنك استخدام خيار الطباعة / حفظ PDF.', 'warn');
+        const req = getRequirementsStatus
           }
         };
 
@@ -1954,7 +1874,119 @@
 
       // =========================================================
       // ٩. رسم الواجهة وربط الأحداث
-      // =========================================================
+      // ========================================================      function renderCertificateView() {
+        const defaultName = (certTemplate.participantName || state.regName || '').trim();
+        const defaultSchool = (certTemplate.school || state.regSchool || '').trim();
+        const defaultRole = (certTemplate.role || '').trim();
+
+        const shownName = (certTemplate.participantName || '').trim();
+        const shownSchool = (certTemplate.school || '').trim();
+        const shownRole = (certTemplate.role || '').trim();
+        const isShown = Boolean(certTemplate.issuedNow && shownName && shownSchool && shownRole);
+
+        const dateDisplay = certTemplate.issuedDateAr || formatArabicDate(new Date());
+        const principalVal = (certTemplate.principalName || 'أحلام سحاقي').trim();
+        const implementersVal = (certTemplate.implementers || 'زهراء شاجري، سلوى غابي').trim();
+
+        return `
+          <div class="space-y-6">
+            <div class="no-print rounded-2xl bg-[#F8FAFC] p-5 sm:p-6 border border-slate-200 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-extrabold text-[#5B21B6] text-lg sm:text-xl">إصدار الشهادة الإلكترونية</h3>
+                <span class="px-3 py-1 rounded-full bg-[#F3E8FF] text-[#5B21B6] text-xs sm:text-sm font-extrabold">
+                  ٣ حقول إلزامية
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label for="certNameInput" class="block font-bold text-slate-800 mb-1.5">١. اسم المتدربة *</label>
+                  <input id="certNameInput" type="text" value="${escapeHtml(defaultName)}"
+                    placeholder="اكتبي اسم المتدربة"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold focus:outline-none focus:border-[#5B21B6]" />
+                </div>
+
+                <div>
+                  <label for="certSchoolInput" class="block font-bold text-slate-800 mb-1.5">٢. اسم المدرسة *</label>
+                  <input id="certSchoolInput" type="text" value="${escapeHtml(defaultSchool)}"
+                    placeholder="اكتبي اسم المدرسة"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold focus:outline-none focus:border-[#5B21B6]" />
+                </div>
+
+                <div>
+                  <label for="certRoleInput" class="block font-bold text-slate-800 mb-1.5">٣. الصفة الوظيفية *</label>
+                  <input id="certRoleInput" type="text" value="${escapeHtml(defaultRole)}"
+                    placeholder="مثال: معلمة، إدارية، مشرفة تربوية"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold focus:outline-none focus:border-[#5B21B6]" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="button" id="issueCertBtn" class="btn-primary">
+                  إصدار الشهادة
+                </button>
+                ${isShown ? `
+                  <button type="button" id="printCertBtn" class="btn-green">
+                    تحميل PDF
+                  </button>
+                  <button type="button" id="directPrintCertBtn" class="btn-secondary">
+                    طباعة الشهادة
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            ${isShown ? `
+              <div id="printCertificateZone">
+                <div id="certificateCard" class="certificate-landscape" style="background-image: url('${certTemplate.customBgDataUrl || DEFAULT_CERT_BG}');">
+                  <div class="certificate-overlay">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-200 pb-3">
+                      <div>
+                        <div class="text-xs sm:text-sm font-extrabold text-[#5B21B6]">ابتدائية أسماء بنت الحارث — برنامج دمج التوحد</div>
+                        <div class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">شهادة شكر وإتمام ورشة تدريبية</div>
+                      </div>
+                      <div class="px-3.5 py-1.5 rounded-xl bg-[#F3E8FF] text-[#5B21B6] font-extrabold text-xs sm:text-sm ar-num">
+                        التاريخ: ${escapeHtml(dateDisplay)}
+                      </div>
+                    </div>
+
+                    <div class="my-4 text-center space-y-3">
+                      <div class="text-sm sm:text-base font-bold text-slate-600">تُمنح هذه الشهادة إلى:</div>
+                      <div class="text-2xl sm:text-4xl font-extrabold text-[#5B21B6] py-1">
+                        ${escapeHtml(shownName)}
+                      </div>
+
+                      <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        <span class="px-3.5 py-1 rounded-xl bg-white/90 border border-purple-200 text-slate-800 font-bold text-sm sm:text-base">
+                          المدرسة: ${escapeHtml(shownSchool)}
+                        </span>
+                        <span class="px-3.5 py-1 rounded-xl bg-white/90 border border-purple-200 text-slate-800 font-bold text-sm sm:text-base">
+                          الصفة الوظيفية: ${escapeHtml(shownRole)}
+                        </span>
+                      </div>
+
+                      <p class="text-base sm:text-lg font-bold text-slate-800 max-w-3xl mx-auto leading-relaxed">
+                        تشهد إدارة ابتدائية أسماء بنت الحارث وبرنامج دمج التوحد بأن المتدربة المذكورة قد أتمّت المشاركة الفاعلة في الورشة التدريبية والتوعوية «الدمج حق.. والاختلاف لا يمنع المشاركة».
+                      </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-purple-200 text-center">
+                      <div class="rounded-xl bg-white/85 p-2.5 border border-slate-200">
+                        <div class="text-xs font-bold text-slate-500">مديرة المدرسة</div>
+                        <div class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${escapeHtml(principalVal)}</div>
+                      </div>
+                      <div class="rounded-xl bg-white/85 p-2.5 border border-slate-200">
+                        <div class="text-xs font-bold text-slate-500">المعلمات المنفذات</div>
+                        <div class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${escapeHtml(implementersVal)}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
       function renderHeaderAndProgress() {
         const currentSlide = SLIDES[state.slideIndex] || SLIDES[0];
         const total = SLIDES.length;
@@ -2394,47 +2426,48 @@
           });
         }
 
-        const issueCertBtn = document.getElementById('issueCertBtn');
+              const issueCertBtn = document.getElementById('issueCertBtn');
         if (issueCertBtn) {
           issueCertBtn.addEventListener('click', () => {
-            const req = getRequirementsStatus();
-            if (!req.canIssueCert) {
-              showToast('يرجى استكمال التسجيل والقياس القبلي وقراءة جميع الشرائح (١٠٠٪) والقياس البعدي أولًا.', 'warn');
+            const nameVal = (document.getElementById('certNameInput')?.value || '').trim();
+            const schoolVal = (document.getElementById('certSchoolInput')?.value || '').trim();
+            const roleVal = (document.getElementById('certRoleInput')?.value || '').trim();
+
+            if (!nameVal || !schoolVal || !roleVal) {
+              showToast('يرجى تعبئة الحقول الثلاثة كاملة: اسم المتدربة، اسم المدرسة، والصفة الوظيفية.', 'warn');
               return;
             }
-            const nameVal = (document.getElementById('certNameInput')?.value || certTemplate.participantName || state.regName || '').trim();
-            if (nameVal.length < 2) {
-              showToast('يرجى إدخال اسم المشاركة في الشهادة.', 'warn');
-              return;
-            }
+
             certTemplate.participantName = nameVal;
+            certTemplate.school = schoolVal;
+            certTemplate.role = roleVal;
             certTemplate.issuedDateAr = formatArabicDate(new Date());
             certTemplate.issuedNow = true;
+
+            if (!state.regName) state.regName = nameVal;
+            state.regSchool = schoolVal;
+            state.regRole = roleVal;
+
             recordParticipant('إصدار الشهادة');
             persistAll();
             renderCurrentSlide();
-            showToast('تم إصدار الشهادة العرضية وحفظ اسمك في السجل تلقائيًا.', 'success');
+            showToast('تم إصدار الشهادة مباشرة.', 'success');
           });
         }
 
         const printCertBtn = document.getElementById('printCertBtn');
         if (printCertBtn) {
           printCertBtn.addEventListener('click', () => {
-            const req = getRequirementsStatus();
-            if (!req.canIssueCert || !certTemplate.issuedNow) {
-              showToast('يرجى إصدار الشهادة بعد استيفاء الشروط أولًا.', 'warn');
-              return;
-            }
             window.print();
           });
         }
 
-        const downloadPngBtn = document.getElementById('downloadPngBtn');
-        if (downloadPngBtn) {
-          downloadPngBtn.addEventListener('click', exportCertificateAsPng);
+        const directPrintCertBtn = document.getElementById('directPrintCertBtn');
+        if (directPrintCertBtn) {
+          directPrintCertBtn.addEventListener('click', () => {
+            window.print();
+          });
         }
-      }
-
       // =========================================================
       // ١٠. ربط أزرار الشريط العلوي والتنقل السفلي والتهيئة الفورية
       // =========================================================
